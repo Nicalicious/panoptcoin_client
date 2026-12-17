@@ -1,0 +1,20 @@
+services:
+  panopt:
+    build: .
+    platform: linux/amd64
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 4m
+    ports:
+      - "127.0.0.1:38795:38795"
+    volumes:
+      - client:/data
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=96m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    logging:
+      driver: none
+volumes:
+  client:
