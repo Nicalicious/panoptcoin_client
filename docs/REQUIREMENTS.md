@@ -1,0 +1,22 @@
+# Linux compatibility and sizing
+
+| Component | Evidence for 0.3.6 |
+|---|---|
+| CPU | Linux x86-64. No dedicated GPU required. Minimum and recommended cores, CPU generation and instruction-set coverage beyond the test hosts remain unverified. |
+| Docker | Linux with Engine and Compose v2 or later. Tested Engine 26.1.5 with Compose 5.1.3. Prefer a patched Engine 28+ for loopback isolation. Minimum supported Engine version pending. |
+| Native | Debian 12 amd64 userspace tested in a clean container. Other releases, bare metal and other distributions pending. |
+| Verification | OpenSSL 3, curl with HTTPS, CA certificates, sha256sum, cmp, flock, mktemp, stat and GNU file utilities. Git for checkout and updates. Python 3 only for optional tests. |
+| Archive | 45,969,615 bytes. Allow room for the existing file and a complete replacement. Each preserved rejected file takes additional space. |
+| Program | About 79 MiB installed in the test environment. Docker image reported 366,613,707 bytes before accounting for layer sharing. System dependencies, build cache and data are additional. |
+| Chain | About 182 MiB allocated for the node during an incomplete scan near height 7,691. This includes database allocation. Neither full chain size nor growth per block can be inferred from it. |
+| Updates | Keep space for old and new program directories, download, extraction, backups and database growth. Docker may keep both images and build layers. Peak space pending measurement. |
+| Memory and CPU | Minimum and recommended RAM, idle usage, peak wallet scan usage and mining memory pending controlled measurement. Do not size a machine from screenshot figures. |
+| Network | Internet access for package and dependency downloads and outbound peer access for sync. Initial download volume, sync duration and steady bandwidth depend on chain data and connectivity. Benchmarks pending. |
+
+A node validates blocks and needs persistent storage. An open wallet also scans for payments. A mining worker adds RandomX memory and CPU load. Start with one worker thread at a low duty cycle and watch temperatures and memory pressure. More intensive mining requires additional capacity. A fleet manager also handles connections and activity displays. Per-worker overhead and practical fleet limits remain unmeasured.
+
+For VMs, use persistent local storage and avoid CPU or memory overcommit. A NAS needs x86-64 Linux and compatible Compose, storage ownership and security controls. NAS models and VM platforms have not been qualified. ARM64 and Raspberry Pi packages are unavailable.
+
+## Repeatable measurements
+
+On a disposable host, record release, OS family, CPU class, assigned cores, RAM and storage type. Record the starting height, time and disk allocation. Repeat at full sync and after a fixed block interval. Measure idle node, open wallet scan and mining separately with consistent thread counts, CPU limits and duration. Compare several runs and report ranges. Record wall power only with a meter. Do not extrapolate profit. Remove identifiers before sharing results.

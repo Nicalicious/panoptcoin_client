@@ -1,30 +1,49 @@
+<p align="center"><img src="screenshots/mark.png" width="88" alt="PANOPT gold eye"></p>
+
 # PANOPT Coin for Linux
 
-Run your own node, wallet service and HTTPS console on an x86-64 Linux computer. **Docker Compose is recommended.** The native option targets Debian 12. Both install the same 0.3.6 binaries. This repository contains installation files and screenshots. It does not contain the application source.
+**PNPT · Linux x64 · Alpha · [0.3.6 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.6)**
+
+Run a self-hosted cryptocurrency wallet, validate payments on your own blockchain node and optionally mine with your CPU. Your wallet keys stay under your control. No PANOPT account, paid service or dedicated GPU is required.
+
+[Website](https://www.panoptcoin.com/) · [Install](#docker-recommended) · [Check the download](docs/VERIFICATION.md) · [Official downloads](https://www.panoptcoin.com/downloads#linux-help) · [Support](SUPPORT.md) · [Security](SECURITY.md)
+
+![Linux console showing recent blocks, connected peers and network activity](screenshots/overview.png)
+
+*Illustrative 0.3.6 console. All balances, addresses, blocks, worker names and performance figures in this guide are synthetic. Never send funds to an example address or QR code.*
 
 ## Docker (recommended)
 
-Install Docker Engine with Compose v2 or later, Git, OpenSSL 3, curl and CA certificates. Use a machine you control with a current Docker release. Start from a normal account with Docker access.
+One container runs the node, wallet service and local HTTPS console. It builds locally from the signed release. No other PANOPT server to set up. Check [hardware and storage](docs/REQUIREMENTS.md) before starting.
+
+Use a trusted Linux x86-64 host with Docker Engine, Compose v2 or newer, Git, curl, CA certificates, OpenSSL 3, util-linux, diffutils and GNU coreutils. Use a current patched Docker release. Prefer Engine 28 or newer for loopback isolation. Run as a user with permission to use Docker.
 
 ```sh
 git clone https://github.com/Nicalicious/panoptcoin_client.git
 cd panoptcoin_client
+```
+
+Before running code, check the repository URL and [compare the signing key](docs/VERIFICATION.md) with the official download page. Then run
+
+```sh
 sh install.sh docker
+docker compose -p panopt-client ps
+```
+
+Allow about a minute for services to start. In a private terminal on the host, run
+
+```sh
 docker compose -p panopt-client exec panopt /opt/panopt/panopt --show-certificate
 docker compose -p panopt-client exec panopt /opt/panopt/panopt --show-access
 ```
 
-The installer checks the signed SHA-256 list, downloads the bundle from GitHub and verifies it before building locally. Debian supplies system libraries. The container starts all three services with a persistent volume. No separate node, external wallet, registry account or port forwarding is required. Allow a minute for the first start before requesting the certificate and access code.
+Open **https://127.0.0.1:38795** on that computer. Compare the certificate’s SHA-256 fingerprint with the first command before trusting the local certificate. Stop if they differ. Enter the private access code from the second command. [Using a remote host?](docs/OPERATIONS.md#remote-access)
 
-Open **https://127.0.0.1:38795** on this machine. Compare the certificate SHA-256 fingerprint in your browser with the terminal output before trusting the locally generated certificate. Stop if they differ. Enter the console code, then choose **Wallet** to create or open a wallet. Your wallet password is separate. Back up the wallet before receiving funds. Allow space and time for the blockchain to synchronize. Mining is optional and starts off.
-
-Keep the console local. Do not publish its port or share passwords, access codes, recovery phrases, wallet files or the data volume. The console is available to the host and the private Compose network. Do not attach other applications to that network.
-
-Stop with `docker compose -p panopt-client stop`, resume with `docker compose -p panopt-client start`. For updates, back up your wallet first, then use `git pull --ff-only` and `sh install.sh docker`. Preserve the project name and volume. **Never run down -v or prune this volume.** For a failed start, check for a port conflict, free disk space and the container status with `docker compose -p panopt-client ps -a`. Docker log recording is disabled.
+**Never use `docker compose down -v` or prune the data volume. This can permanently destroy wallets.** Keep an independently verified encrypted backup outside the host.
 
 ## Native Debian 12
 
-Install Git, curl and OpenSSL 3. From the cloned repository, inspect packages.txt before installing dependencies.
+For Debian 12 x86-64 without Docker, use the same clone and key check above. Inspect [packages.txt](packages.txt) first. Install the prerequisites listed above except Docker and Compose, plus tar and gzip.
 
 ```sh
 sudo apt-get update
@@ -33,24 +52,40 @@ sh install.sh native
 ~/.local/opt/panopt-0.3.6/panopt
 ```
 
-Leave the terminal running. From a second terminal use the same executable with `--show-certificate` and `--show-access`. Follow the browser steps above. Press Ctrl+C and wait for shutdown before upgrading. The installer refuses to overwrite an existing version directory. Data stays in `~/.local/share/panopt-client`. Native and Docker installations use separate storage and share the same port. Choose one.
-
-## Verify the download
-
-Check the SHA-256 value against the [official download page](https://www.panoptcoin.com/downloads#linux-help). The raw Ed25519 public key is `c129c4f18fb41d380661c14ea9dd8620af8ac15231842312f4ce54f36245652d`. Check it against an independently trusted copy before running the installer. For manual verification download the archive from Releases into the repository folder and run
+Leave it running. In a second terminal, get the fingerprint and code, then follow the same browser steps.
 
 ```sh
-openssl pkey -pubin -in release.pem -outform DER | tail -c 32 | od -An -tx1
-openssl pkeyutl -verify -pubin -inkey release.pem -rawin -in SHA256SUMS -sigfile SHA256SUMS.sig
-sha256sum -c SHA256SUMS
+~/.local/opt/panopt-0.3.6/panopt --show-certificate
+~/.local/opt/panopt-0.3.6/panopt --show-access
 ```
 
-Stop if any verification fails. Third-party notices are included under panopt/notices in the archive.
+Choose one installation method. They use separate data directories and the same port.
 
-## Console layout
+## Your first wallet
 
-![Wallet](screenshots/wallet.png)
+1. Open **Wallet → Create a wallet**. Choose a unique password and store it separately from your backup. The console code only grants console access.
+2. Select **Back up wallet**, choose an encrypted backup, then use **Verify backup**. [Practice recovery](docs/OPERATIONS.md#wallet-recovery) before relying on the wallet.
+3. Let the node verify blocks and the wallet scan them. A partial balance can change during synchronization. Use **Send & receive** for payment requests. Review the destination, amount and fee before confirming.
 
-![Send and receive](screenshots/payments.png)
+## CPU mining
 
-![Maintenance](screenshots/maintenance.png)
+![Mining activity, threads and confirmed wallet rewards](screenshots/mining.png)
+
+Mining is off initially. Once synchronized, select **Mining → My Miner**, check your payout address, choose a modest thread count and CPU limit, then start. RandomX CPU mining uses electricity and memory. Hash rate measures work. Rewards depend on finding blocks and are never guaranteed.
+
+Expert mode adds **My Fleet** for authorized workers. Each worker controls its own permissions. Check payout addresses separately. The standard Docker setup publishes only the local console. It does not configure cross-host fleet networking.
+
+[See all 11 screens](docs/GALLERY.md) · [Mining guide](https://www.panoptcoin.com/mining) · [Explore blocks](https://www.panoptcoin.com/core)
+
+## Keep your installation safe
+
+- [Start, stop, update and recover](docs/OPERATIONS.md) · [Wallet guide](https://www.panoptcoin.com/wallet-guide)
+- [Requirements and measurements](docs/REQUIREMENTS.md) · [Installation help and FAQ](SUPPORT.md)
+- [Linux changes](CHANGELOG.md) · [Release notes](https://www.panoptcoin.com/patch-notes) · [Documentation](https://www.panoptcoin.com/documentation)
+- [Security and transparency](https://www.panoptcoin.com/transparency) · [Report privately](SECURITY.md) · [Contribute](CONTRIBUTING.md)
+
+## Release scope
+
+This repository contains public Linux installation files, deployment configuration, verification material and documentation. Application source is maintained separately while preparation for a reviewed public source release continues. See [roadmap](ROADMAP.md) and [licensing and notices](NOTICES.md).
+
+This is alpha software. Use disposable test wallets while evaluating it. Independent security review, reproducible builds and wider hardware validation remain open. No guarantee of anonymity, exchange availability or financial return is made.
