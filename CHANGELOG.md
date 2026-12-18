@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.13 - December 18, 2026
+
+The console now uses local time by default with a UTC option. It keeps mining totals visible during refreshes, simplifies payment review and preserves fleet CPU choices. Back up your wallet before upgrading.
+
 ## 0.3.7 · December 17, 2026
 
 Mining now shows network difficulty next to the latest block and connected peers. Hover over the value or focus it with the keyboard for an explanation. A dash means the current value is unavailable or the node is still catching up. The same signed archive works for Docker Compose and native Debian 12 x64 installations. The native node, wallet and network rules are unchanged.
