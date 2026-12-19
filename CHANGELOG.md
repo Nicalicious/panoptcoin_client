@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.23 - December 19, 2026
+
+Copy a payment link from Receive or paste one into Send. Check the recipient and amount before confirming. The address and optional amount are in the URL fragment, which browsers omit from the HTTP request. Anyone with the link can read them.
+
 ## 0.3.22 - December 19, 2026
 
 Use Settings to remember a phone on your local network and choose its fleet permissions. The manager reports daily estimates and can authorize payout address changes on compatible workers. Existing links need a new pairing to grant new permissions. Back up before upgrading.
