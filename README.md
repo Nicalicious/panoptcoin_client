@@ -2,7 +2,7 @@
 
 # PANOPT Coin for Linux
 
-**PNPT · Linux x64 · Alpha · [0.3.18 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.18)**
+**PNPT · Linux x64 · Alpha · [0.3.22 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.22)**
 
 Run a self-hosted cryptocurrency wallet, validate payments on your own blockchain node and optionally mine with your CPU. Your wallet keys stay under your control. No PANOPT account, paid service or dedicated GPU is required.
 
@@ -49,14 +49,14 @@ For Debian 12 x86-64 without Docker, use the same clone and key check above. Ins
 sudo apt-get update
 xargs sudo apt-get install -y --no-install-recommends < packages.txt
 sh install.sh native
-~/.local/opt/panopt-0.3.18/panopt
+~/.local/opt/panopt-0.3.22/panopt
 ```
 
 Leave it running. In a second terminal, get the fingerprint and code, then follow the same browser steps.
 
 ```sh
-~/.local/opt/panopt-0.3.18/panopt --show-certificate
-~/.local/opt/panopt-0.3.18/panopt --show-access
+~/.local/opt/panopt-0.3.22/panopt --show-certificate
+~/.local/opt/panopt-0.3.22/panopt --show-access
 ```
 
 Choose one installation method. They use separate data directories and the same port.

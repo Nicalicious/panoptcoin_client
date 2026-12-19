@@ -1,6 +1,6 @@
 # PANOPT Linux console · 0.3.6
 
-The current release is 0.3.18. These 0.3.6 examples predate the 0.3.7 mining difficulty indicator. Captured at 1440 × 960 using the Linux browser UI with an isolated simulated backend. All payments, balances, addresses, peers, rewards and worker performance are fictional. **Never send funds to an example or scan the QR for payment.** The request uses a synthetic placeholder.
+The current release is 0.3.22. These 0.3.6 examples predate the 0.3.7 mining difficulty indicator. Captured at 1440 × 960 using the Linux browser UI with an isolated simulated backend. All payments, balances, addresses, peers, rewards and worker performance are fictional. **Never send funds to an example or scan the QR for payment.** The request uses a synthetic placeholder.
 
 ## Network activity
 ![Overview with recent block intervals](../screenshots/overview.png)

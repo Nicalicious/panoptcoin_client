@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.22 - December 19, 2026
+
+Use Settings to remember a phone on your local network and choose its fleet permissions. The manager reports daily estimates and can authorize payout address changes on compatible workers. Existing links need a new pairing to grant new permissions. Back up before upgrading.
+
 ## 0.3.18 - December 18, 2026
 
 Unlocking a saved wallet shows its last available balance while the wallet checks for newer blocks. Sending still requires a current wallet. No changes to the native node, wallet RPC or consensus. Back up before upgrading.
