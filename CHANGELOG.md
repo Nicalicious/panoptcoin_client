@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.18 - December 18, 2026
+
+Unlocking a saved wallet shows its last available balance while the wallet checks for newer blocks. Sending still requires a current wallet. No changes to the native node, wallet RPC or consensus. Back up before upgrading.
+
 ## 0.3.13 - December 18, 2026
 
 The console now uses local time by default with a UTC option. It keeps mining totals visible during refreshes, simplifies payment review and preserves fleet CPU choices. Back up your wallet before upgrading.
