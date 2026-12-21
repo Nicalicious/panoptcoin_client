@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.27 - December 21, 2026
+
+Review a payment with the saved recipient name and address. After sending to a new address, choose Add contact to open the editor with the address filled in. The wallet also checks for accidental self-payments.
+
 ## 0.3.23 - December 19, 2026
 
 Copy a payment link from Receive or paste one into Send. Check the recipient and amount before confirming. The address and optional amount are in the URL fragment, which browsers omit from the HTTP request. Anyone with the link can read them.
