@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.31
+
+Resume mining rewards from the last verified block in the encrypted wallet. The installer now recognizes all ten published archives for cleanup and retains one rollback.
+
 ## 0.3.30
 
 Improves payment receipts and pending status checks. Linux still uses manual installation and keeps previous version directories. Automatic updater cleanup applies to Windows.

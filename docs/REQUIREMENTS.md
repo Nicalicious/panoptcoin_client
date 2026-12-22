@@ -1,12 +1,12 @@
 # Linux compatibility and sizing
 
-| Component | Evidence for 0.3.30 |
+| Component | Evidence for 0.3.31 |
 |---|---|
 | CPU | Linux x86-64. No dedicated GPU required. Minimum and recommended cores, CPU generation and instruction-set coverage beyond the test hosts remain unverified. |
 | Docker | Linux with Engine and Compose v2 or later. Tested Engine 26.1.5 with Compose 5.1.3. Prefer a patched Engine 28+ for loopback isolation. Minimum supported Engine version pending. |
 | Native | Debian 12 amd64 userspace tested in a clean container. Other releases, bare metal and other distributions pending. |
 | Verification | OpenSSL 3, curl with HTTPS, CA certificates, sha256sum, cmp, flock, mktemp, stat and GNU file utilities. Git for checkout and updates. Python 3 only for optional tests. |
-| Archive | 49,984,519 bytes. Allow room for the existing file and a complete replacement. Each preserved rejected file takes additional space. |
+| Archive | 49,987,557 bytes. Allow room for the existing file and a complete replacement. Each preserved rejected file takes additional space. |
 | Program | About 88 MiB installed in the test environment. System dependencies, build cache and data are additional. |
 | Chain | On 0.3.6, about 182 MiB allocated for the node during an incomplete scan near height 7,691. This includes database allocation. Neither full chain size nor growth per block can be inferred from it. |
 | Updates | Keep space for old and new program directories, download, extraction, backups and database growth. Docker may keep both images and build layers. Peak space pending measurement. |
@@ -21,7 +21,7 @@ For VMs, use persistent local storage and avoid CPU or memory overcommit. A NAS 
 
 On a disposable host, record release, OS family, CPU class, assigned cores, RAM and storage type. Record the starting height, time and disk allocation. Repeat at full sync and after a fixed block interval. Measure idle node, open wallet scan and mining separately with consistent thread counts, CPU limits and duration. Compare several runs and report ranges. Record wall power only with a meter. Do not extrapolate profit. Remove identifiers before sharing results.
 
-## 0.3.30 release checks
+## 0.3.31 release checks
 
 Verified the signed archive and Compose build. Isolated Docker and regular-user native launches passed TLS, sign-in, local node connection and sign-out with networking disabled. Repeated the Docker checks after restart. The installer passed recovery, tamper and locking tests. The Docker image measured 380,640,309 bytes. Full synchronization and bare-metal testing remain separate.
 

@@ -1,6 +1,6 @@
 # Report a security issue
 
-The current Linux alpha under review is 0.3.30. No long-term support or security certification is implied. Report issues in older versions if they may affect current users.
+The current Linux alpha under review is 0.3.31. No long-term support or security certification is implied. Report issues in older versions if they may affect current users.
 
 Use [GitHub private vulnerability reporting](https://github.com/Nicalicious/panoptcoin_client/security/advisories/new) while signed in. Include the release, installation method, affected component, expected behavior, impact and minimal steps using disposable data. State whether the issue involves wallet access, consensus validation, release verification or installation. Never test against live funds or other operators.
 
