@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.28
+
+Improves contrast in the fleet and activity views, puts App updates first in Settings and enables market prices by default unless previously turned off.
+
 ## 0.3.27 - December 21, 2026
 
 Review a payment with the saved recipient name and address. After sending to a new address, choose Add contact to open the editor with the address filled in. The wallet also checks for accidental self-payments.

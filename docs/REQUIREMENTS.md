@@ -1,6 +1,6 @@
 # Linux compatibility and sizing
 
-| Component | Evidence for 0.3.27 |
+| Component | Evidence for 0.3.28 |
 |---|---|
 | CPU | Linux x86-64. No dedicated GPU required. Minimum and recommended cores, CPU generation and instruction-set coverage beyond the test hosts remain unverified. |
 | Docker | Linux with Engine and Compose v2 or later. Tested Engine 26.1.5 with Compose 5.1.3. Prefer a patched Engine 28+ for loopback isolation. Minimum supported Engine version pending. |
@@ -21,7 +21,7 @@ For VMs, use persistent local storage and avoid CPU or memory overcommit. A NAS 
 
 On a disposable host, record release, OS family, CPU class, assigned cores, RAM and storage type. Record the starting height, time and disk allocation. Repeat at full sync and after a fixed block interval. Measure idle node, open wallet scan and mining separately with consistent thread counts, CPU limits and duration. Compare several runs and report ranges. Record wall power only with a meter. Do not extrapolate profit. Remove identifiers before sharing results.
 
-## 0.3.27 release checks
+## 0.3.28 release checks
 
 Verified the signed archive and Compose build. Isolated Docker and regular-user native launches passed TLS, sign-in, local node connection and sign-out with networking disabled. Repeated the Docker checks after restart. The installer passed recovery, tamper and locking tests. The Docker image measured 380,640,309 bytes. Full synchronization and bare-metal testing remain separate.
 
