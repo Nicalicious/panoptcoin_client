@@ -1,13 +1,13 @@
-# Verify Linux 0.3.28
+# Verify Linux 0.3.30
 
-[Release v0.3.28](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.28) · [Official verification values](https://www.panoptcoin.com/downloads#linux-help)
+[Release v0.3.30](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.30) · [Official verification values](https://www.panoptcoin.com/downloads#linux-help)
 
-**panopt-linux-x64-0.3.28.tar.gz** · 49,980,013 bytes
+**panopt-linux-x64-0.3.30.tar.gz** · 49,984,519 bytes
 
 SHA-256
 
 ```text
-b710efb3b33c5c9e81c681dd787b3e1f2f28e5ff9b3c5fe16f004f922d28a868
+e22bce178c3f81ab575d013bca2f6c542f390a9d5f055f78752b10eb62b09018
 ```
 
 Raw Ed25519 public key

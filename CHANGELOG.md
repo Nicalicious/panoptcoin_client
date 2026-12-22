@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.30
+
+Improves payment receipts and pending status checks. Linux still uses manual installation and keeps previous version directories. Automatic updater cleanup applies to Windows.
+
 ## 0.3.28
 
 Improves contrast in the fleet and activity views, puts App updates first in Settings and enables market prices by default unless previously turned off.
