@@ -3,7 +3,7 @@ set -eu
 cd "$(dirname "$0")"
 . ./verify.sh
 mode=${1:-docker}
-case "$mode" in docker|native|verify) ;; *) fail 'Use docker, native or verify.';; esac
+case "$mode" in docker|native|verify|cleanup) ;; *) fail 'Use docker, native, cleanup or verify.';; esac
 [ "$#" -le 1 ] || fail 'Choose one installation method.'
 for dep in openssl sha256sum cmp stat flock mktemp mv uname; do
   command -v "$dep" >/dev/null || fail "Install $dep first."
@@ -27,6 +27,10 @@ trap cleanup EXIT
 trap 'exit 130' INT HUP TERM
 echo "Checking PANOPT $version release signature..."
 authenticate
+if [ "$mode" = cleanup ]; then
+  # Existing native installs can reclaim old copies without reinstalling.
+  exec python3 -I -B cleanup.py native "$version"
+fi
 case "$mode" in
   native)
     [ "$(id -u)" != 0 ] || fail 'Run native installation as a regular user.'
@@ -84,3 +88,8 @@ case "$mode" in
     echo "Start with ~/.local/opt/panopt-$version/panopt"
     ;;
 esac
+# Still under both installer locks. Never sweep on failed or verify-only runs.
+if [ "$mode" != verify ]; then
+  python3 -I -B cleanup.py "$mode" "$version" ||
+    echo 'Installation succeeded. Previous versions retained where cleanup was unavailable.' >&2
+fi

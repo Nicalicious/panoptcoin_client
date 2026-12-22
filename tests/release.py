@@ -28,6 +28,16 @@ version = re.search(r'^version=([0-9.]+)$',read('verify.sh'),re.M)[1]
 filename = f'panopt-linux-x64-{version}.tar.gz'
 digest, name = read('SHA256SUMS').split()
 require(name == filename, 'filename')
+import sys
+sys.path.insert(0, str(root))
+import cleanup
+record = cleanup.RELEASES.get(version)
+require(record and record[0] == digest, 'release cleanup inventory')
+with tarfile.open(root / filename) as archive:
+    rows = {m.name[7:]: hashlib.sha256(archive.extractfile(m).read()).hexdigest() if m.isfile() else None
+            for m in archive if m.name != 'panopt'}
+    actual = hashlib.sha256(json.dumps(rows, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    require(record[1] == actual, 'installed tree fingerprint')
 repo = 'Nicalicious/panoptcoin_client'
 release = json.loads(fetch('https://api.github.com/repos/'+repo+'/releases/latest'))
 require(release['tag_name'] == 'v'+version, 'tag')

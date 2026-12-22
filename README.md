@@ -89,3 +89,12 @@ Expert mode adds **My Fleet** for authorized workers. Each worker controls its o
 This repository contains public Linux installation files, deployment configuration, verification material and documentation. Application source is maintained separately while preparation for a reviewed public source release continues. See [roadmap](ROADMAP.md) and [licensing and notices](NOTICES.md).
 
 This is alpha software. Use disposable test wallets while evaluating it. Independent security review, reproducible builds and wider hardware validation remain open. No guarantee of anonymity, exchange availability or financial return is made.
+
+
+## Update storage
+
+Use the current checkout and run the installer as your normal user. Python 3.9 or newer enables automatic cleanup after installation. Run `sh install.sh cleanup` to check existing native installations without reinstalling.
+
+The installer checks every listed release in the checkout and ~/.local/opt. It keeps the current release and the newest verified older release for each type of file. It skips newer, busy, modified or unidentified programs. Historical fingerprints cover released Linux x64 archives starting with 0.3.6. Running with an older checkout cannot remove newer versions.
+
+Docker cleanup checks Compose ownership, the running container and the image build history. The previous image gets a panopt-client-rollback tag. Other tags and images referenced by containers are protected. This does not prune shared build cache or volumes. Wallet data, blockchain storage and the peer update cache are outside the cleanup inventory.

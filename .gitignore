@@ -24,3 +24,5 @@
 !tests/*.py
 !screenshots/
 !screenshots/*.png
+!cleanup.py
+!release-inventory.json
