@@ -1,7 +1,7 @@
 *
 !packages.txt
 !SHA256SUMS
-!panopt-linux-x64-0.3.32.tar.gz
+!panopt-linux-x64-0.3.33.tar.gz
 !verify.sh
 !release.pem
 !SHA256SUMS.sig

@@ -54,7 +54,7 @@ A failed startup triggers an attempt to restore the previous program or image an
 
 ### Internet update sharing
 
-Starting with a peer-capable Linux release after 0.3.32, enrolled native and Docker clients can share Linux archives over PANOPT Connect. From the original checkout, rerun the enrollment command once to refresh an older updater. The first upgrade from 0.3.32 can still use HTTPS. No manual peer addresses or forwarded console ports are needed. The desktop package uses APT and can prefetch through a running client.
+Starting with Linux 0.3.33, enrolled native and Docker clients can share Linux archives over PANOPT Connect. From the original checkout, rerun the enrollment command once to refresh an older updater. The first upgrade from 0.3.32 can still use HTTPS. No manual peer addresses or forwarded console ports are needed. The desktop package uses APT and can prefetch through a running client.
 
 Peers see each other's network addresses. Only public release bytes are shared. The signed Stable index authenticates the chunk hashes. The updater verifies the complete archive and falls back to the regular download if a peer fails. Windows and Linux use the same protocol and request different package hashes.
 

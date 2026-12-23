@@ -2,7 +2,9 @@
 
 This repository distributes installation scripts, Docker configuration, documentation, screenshots and release verification files. Application binaries are separate release downloads. No new open-source license is assigned here to project-authored material, application code, logos or screenshots. Owner licensing decisions and a full redistribution and source-obligation review remain outstanding. Public access does not grant a blanket right to redistribute the application or branding.
 
-## Linux 0.3.32 inventory
+## Linux 0.3.33 inventory
+
+The Connect helper ships with its dependency notices in `panopt/notices/connect.txt`.
 
 The desktop .deb also includes private Boost 1.74 and ICU 72 libraries from Debian 12. Their notices are included at /usr/share/doc/panopt-coin/copyright. GTK and WebKitGTK are supplied by the system package manager.
 

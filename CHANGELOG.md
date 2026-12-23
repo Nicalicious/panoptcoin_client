@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.33
+
+Linux 0.3.33 adds internet peer sharing for signed updates through PANOPT Connect. Enrolled native and Docker installations can fall back to HTTPS. Refresh older enrollment once for peer support. Debian desktops update through signed APT.
+
 ## 0.3.32
 
 Native and Docker users can now enroll in automatic Stable updates with rollback and optional LAN archive sharing.
