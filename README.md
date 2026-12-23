@@ -14,17 +14,17 @@ Run a self-hosted cryptocurrency wallet, validate payments on your own blockchai
 
 ## Linux desktop
 
-[Download Panopt Coin 0.3.34 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.34/PanoptCoin-0.3.34-1-amd64.deb)
+[Download Panopt Coin 0.3.34 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.34/PanoptCoin-0.3.34-2-amd64.deb)
 
 1. Check the [signed desktop checksum](docs/VERIFICATION.md). Close any existing PANOPT console on this computer.
 2. Open the package in your software installer and choose Install.
 3. Open **Panopt Coin** from Applications. The desktop window starts a local node and connects to your console. Unlock or create your wallet there.
 
-The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.34-1-amd64.deb`.
+The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.34-2-amd64.deb`.
 
 New installations include automatic Stable updates from the signed APT repository at https://updates.panoptcoin.com/apt/. If you installed the original 0.3.32 package, close the app and [enable updates once](https://www.panoptcoin.com/linux#automatic-updates).
 
-On systemd desktops the timer checks after startup and about every four hours. It skips open sessions and held packages. To stop the timer, run `sudo systemctl disable --now panopt-coin-update.timer`. Regular system upgrades can still update the app. To hold the version, use `sudo apt-mark hold panopt-coin` and later `sudo apt-mark unhold panopt-coin`.
+On systemd desktops the timer checks after startup and about every four hours. For the first upgrade from an older launcher, close Panopt Coin before the timer runs. Future updates can download while the app is open. When idle, the app offers a one-minute restart countdown and a 15-minute postponement. Package holds are respected. To stop the timer, run `sudo systemctl disable --now panopt-coin-update.timer`. Regular system upgrades can still update the app. To hold the version, use `sudo apt-mark hold panopt-coin` and later `sudo apt-mark unhold panopt-coin`.
 
 The desktop app shares the native user data directory at `~/.local/share/panopt-client`. Docker storage is separate. Removing the package preserves your user data. Back up the wallet separately.
 
