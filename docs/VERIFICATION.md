@@ -1,28 +1,28 @@
-# Verify Linux 0.3.33
+# Verify Linux 0.3.34
 
 ## Desktop package
 
-Download `APT-SHA256SUMS`, `APT-SHA256SUMS.sig`, `release.pem` and `PanoptCoin-0.3.33-1-amd64.deb` from the [same release](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.33). Check the public key against the [official website](https://www.panoptcoin.com/downloads#linux-help) first. Both commands must succeed.
+Download `APT-SHA256SUMS`, `APT-SHA256SUMS.sig`, `release.pem` and `PanoptCoin-0.3.34-1-amd64.deb` from the [same release](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.34). Check the public key against the [official website](https://www.panoptcoin.com/downloads#linux-help) first. Both commands must succeed.
 
 ```sh
 openssl pkeyutl -verify -pubin -inkey release.pem -rawin -in APT-SHA256SUMS -sigfile APT-SHA256SUMS.sig
 sha256sum -c APT-SHA256SUMS
 ```
 
-SHA-256 `a7979511341d681d9dead40bb08dd5a317aa32aa3e2314c50ef01df1a67eab31` (61,102,804 bytes).
+SHA-256 `a9686fffa7c453a43be844b8734610221f865678553cad6accd4802392615117` (61,115,468 bytes).
 
 The separate APT archive signing key has fingerprint `26CFA6C59B212A438F0EA0F9B2513E2AF094C8BF`. Check it with `gpg --show-keys --fingerprint /usr/share/keyrings/panopt-archive-keyring.gpg` after installation.
 
 ## Archive
 
-[Release v0.3.33](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.33) · [Official verification values](https://www.panoptcoin.com/downloads#linux-help)
+[Release v0.3.34](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.34) · [Official verification values](https://www.panoptcoin.com/downloads#linux-help)
 
-**panopt-linux-x64-0.3.33.tar.gz** · 56,998,845 bytes
+**panopt-linux-x64-0.3.34.tar.gz** · 57,002,590 bytes
 
 SHA-256
 
 ```text
-4cd8e26a4908ca53086527c89746b32eab7a64174071bf1ac13d649bc70fd5fd
+1bed56a99d3fd400a04c4b500ae52eac3b0f58f05964dd58de67161c1273bc49
 ```
 
 Raw Ed25519 public key

@@ -363,6 +363,29 @@ def update(mode):
                         path.unlink()
 
 
+def watch_docker():
+    """Wait inside the standard container. Only a fixed Stable check may cross to the host."""
+    require(HERE == ROOT and (ROOT / 'mode').read_text() == 'docker', 'Enroll Docker first')
+    require(not os.getenv('DOCKER_HOST') and cmd('docker', 'context', 'show') == 'default', 'Docker context changed')
+    client = container()
+    listener = """
+import os, time
+from pathlib import Path
+request = Path('/data/.update-request')
+while True:
+    Path('/data/.updater-ready').touch()
+    if request.is_file():
+        age = time.time() - request.lstat().st_mtime
+        request.unlink()
+        if 0 <= age <= 60:
+            break
+    time.sleep(4)
+"""
+    subprocess.run(['docker', 'exec', client['Id'], '/usr/bin/python3', '-I', '-B', '-c', listener],
+                   cwd=ROOT, check=True)
+    unit('start', '--no-block', 'panopt-stable.service')
+
+
 def enroll(mode):
     require(mode in ('native', 'docker'), 'Choose native or docker')
     require(HERE != ROOT, 'Enroll from the original checkout')
@@ -426,6 +449,18 @@ UMask=0077
 [Install]
 WantedBy=default.target
 """)
+    if mode == 'docker':
+        install('panopt-update-request.service', f"""[Unit]
+Description=Receive Panopt Coin update requests
+[Service]
+ExecStart=/usr/bin/python3 -I -B "{start}update.py" watch-docker
+Restart=always
+RestartSec=15
+NoNewPrivileges=yes
+UMask=0077
+[Install]
+WantedBy=default.target
+""")
     install('panopt-stable.service', f"""[Unit]
 Description=Update Panopt Coin from Stable
 [Service]
@@ -447,6 +482,9 @@ WantedBy=timers.target
     unit('daemon-reload')
     if mode == 'native':
         unit('enable', '--now', CLIENT)
+    else:
+        unit('enable', 'panopt-update-request.service')
+        unit('restart', 'panopt-update-request.service')
     unit('enable', '--now', TIMER)
     unit('start', '--no-block', 'panopt-stable.service')
     print('Enabled Stable checks. Check progress with systemctl --user status panopt-stable.service')
@@ -507,6 +545,8 @@ def share(address):
 
 def main(args):
     os.umask(0o077)
+    if args == ['watch-docker']:
+        return watch_docker()
     if len(args) == 2 and args[0] == 'share':
         return share(args[1])
     ROOT.mkdir(parents=True, exist_ok=True)

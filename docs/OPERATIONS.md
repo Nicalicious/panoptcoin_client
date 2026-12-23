@@ -38,6 +38,8 @@ If interrupted during a payment, inspect Transactions before retrying. Do not re
 
 ## Automatic updates
 
+In Settings, choose Check for updates, then Update and restart when a new Stable version is available. Debian desktop users may see a system authorization prompt. Native and Docker users need automatic updates enabled. For Docker, repeat enrollment once with the updated checkout to enable the button. The Docker request service watches for a local signal inside the standard container. It can only start the existing Stable updater. The Docker socket stays on the host. After the restart, sign in again if asked.
+
 Use the [enrollment command](../README.md#automatic-updates-for-native-and-docker) for your installation. Use a trusted checkout with the original installer files, a systemd user session, Python 3.9 or newer, curl, gpgv and OpenSSL 3. Use the default local Docker context and the stock panopt-client project. Customized deployments should keep their existing upgrade procedure. The service checks at enrollment, after user manager startup and approximately every four hours. On always-on servers, use `loginctl enable-linger "$USER"` if permitted so the user manager stays running after logout.
 
 Native enrollment selects the highest recognized unmodified installation in ~/.local/opt and starts panopt-native.service. Use `systemctl --user stop panopt-native.service` or `systemctl --user start panopt-native.service` instead of launching the versioned executable. Docker keeps the original panopt-client_client volume. Updates briefly interrupt the console and mining. A locked wallet may need unlocking again. Back up before enrolling.

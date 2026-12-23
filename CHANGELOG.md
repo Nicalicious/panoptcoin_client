@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.34
+
+In Settings, choose Check for updates, then Update and restart when a new Stable version is available. Debian desktop users may see a system authorization prompt. Native and Docker users need automatic updates enabled. For Docker, repeat enrollment once with the updated checkout to enable the button.
+
 ## 0.3.33
 
 Linux 0.3.33 adds internet peer sharing for signed updates through PANOPT Connect. Enrolled native and Docker installations can fall back to HTTPS. Refresh older enrollment once for peer support. Debian desktops update through signed APT.
