@@ -86,7 +86,62 @@ def archive(version):
     return 'panopt-linux-x64-' + version + '.tar.gz'
 
 
-def package(tmp, version, checkout):
+def peer_command(mode, action):
+    if mode == 'docker':
+        return ['docker', 'compose', '-f', 'compose.yaml', '-p', 'panopt-client',
+                'exec', '-T', 'panopt', '/opt/panopt/panopt', action]
+    return [str(ROOT / 'current/panopt'), action]
+
+
+def internet_peer(mode, tmp, dest, size_digest):
+    """The Packages file was authenticated in stable(). Independently check each byte range."""
+    try:
+        text = (tmp / 'Packages').read_text()
+        record, = re.findall(r'^X-Panopt-Linux: ([0-9a-f ]+)$', text, re.M)
+        count, digest, *chunks = record.split()
+        size = int(count)
+        if (digest != size_digest or not 0 < size <= 160 * 1024**2 or
+                len(chunks) != (size + 262143) // 262144 or
+                not all(re.fullmatch('[0-9a-f]{64}', value) for value in chunks)):
+            return False
+        data = json.dumps(dict(size=size, sha256=digest, chunks=chunks)).encode() + b'\n'
+        with dest.open('wb') as stream:
+            subprocess.run(peer_command(mode, '--peer-fetch'), cwd=ROOT, input=data,
+                           stdout=stream, stderr=subprocess.DEVNULL, timeout=380, check=True)
+        with dest.open('rb') as stream:
+            for expected in chunks:
+                if hashlib.sha256(stream.read(262144)).hexdigest() != expected:
+                    return False
+            if stream.read(1) or clean.file_hash(dest) != digest:
+                return False
+        print('Verified Linux archive from PANOPT peers')
+        return True
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+
+
+def seed(mode, path, digest):
+    """Send only the verified public archive through stdin. No wallet mounts or exposed RPC."""
+    if path.is_symlink() or not path.is_file() or clean.file_hash(path) != digest:
+        return False
+    marker = ROOT / 'seeded'
+    if marker.is_file() and marker.read_text() == digest:
+        return True
+    try:
+        with tempfile.TemporaryFile(dir=ROOT) as stream:
+            stream.write(json.dumps(dict(size=path.stat().st_size, sha256=digest)).encode() + b'\n')
+            with path.open('rb') as source:
+                shutil.copyfileobj(source, stream)
+            stream.seek(0)
+            subprocess.run(peer_command(mode, '--peer-cache'), cwd=ROOT, stdin=stream,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=90, check=True)
+        save(marker, digest.encode())
+        return True
+    except (OSError, subprocess.SubprocessError):
+        return False
+
+
+def package(tmp, version, checkout, mode):
     name = archive(version)
     url = GITHUB + version + '/'
     for item in ('SHA256SUMS', 'SHA256SUMS.sig'):
@@ -105,7 +160,7 @@ def package(tmp, version, checkout):
             shutil.copyfile(source, dest)
             break
     else:
-        if not from_peer(dest, digest):
+        if not internet_peer(mode, tmp, dest, digest) and not from_peer(dest, digest):
             fetch(url + name, dest, 160 * 1024**2)
     require(clean.file_hash(dest) == digest, 'Archive mismatch')
     return digest
@@ -261,9 +316,11 @@ def update(mode):
         if (v == current and (ROOT / 'share').is_symlink()
                 and (ROOT / 'share').resolve() == cached and cached.is_file()
                 and clean.file_hash(cached) == clean.RELEASES[v][0]):
+            if 'X-Panopt-Linux: ' in (tmp / 'Packages').read_text():
+                seed(mode, cached, clean.RELEASES[v][0])
             print('Already on Stable', v)
             return
-        digest = package(tmp, v, checkout)
+        digest = package(tmp, v, checkout, mode)
         if current != v:
             new = prepare(tmp, mode, v, digest)
             if mode == 'docker':
@@ -286,6 +343,8 @@ def update(mode):
         link.unlink(missing_ok=True)
         link.symlink_to(archive(v))
         os.replace(link, ROOT / 'share')
+        if 'X-Panopt-Linux: ' in (tmp / 'Packages').read_text():
+            seed(mode, ROOT / archive(v), digest)
         print('Verified Stable', v)
         if mode == 'docker':
             clean.docker_cleanup(v)

@@ -52,6 +52,12 @@ The updater authenticates the Stable version through the signed APT index and ve
 
 A failed startup triggers an attempt to restore the previous program or image and holds the failed version. After reviewing the logs and resolving the issue, run `python3 -I -B ~/.local/state/panopt-installer/stable/update.py retry`. Recovery never rewinds wallet or blockchain data. If storage compatibility is uncertain, stop and restore a verified backup separately. Cleanup retains a previous recognized version and skips unknown, modified or busy files. Shared Docker build cache is left alone.
 
+### Internet update sharing
+
+Starting with a peer-capable Linux release after 0.3.32, enrolled native and Docker clients can share Linux archives over PANOPT Connect. From the original checkout, rerun the enrollment command once to refresh an older updater. The first upgrade from 0.3.32 can still use HTTPS. No manual peer addresses or forwarded console ports are needed. The desktop package uses APT and can prefetch through a running client.
+
+Peers see each other's network addresses. Only public release bytes are shared. The signed Stable index authenticates the chunk hashes. The updater verifies the complete archive and falls back to the regular download if a peer fails. Windows and Linux use the same protocol and request different package hashes.
+
 ### Optional LAN sharing
 
 On a trusted LAN only, replace 192.168.1.20 with the enrolled seed computer's LAN address. Run `systemctl --user enable --now panopt-peer@192.168.1.20.service` on that computer after its first successful check. On a second enrolled computer, put the seed address alone on a line in `~/.local/state/panopt-installer/stable/peers`. Up to six addresses are tried. The seed serves the current public archive by SHA-256 over HTTP on TCP 39876. Restrict access to trusted peers. Never forward this port to the internet. Downloads still need the signed online metadata. A missing or invalid peer copy falls back to HTTPS. Stop sharing with `systemctl --user disable --now panopt-peer@192.168.1.20.service`.

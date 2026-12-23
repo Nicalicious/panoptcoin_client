@@ -52,6 +52,22 @@ class Stable(unittest.TestCase):
             self.assertEqual(curl.call_count, 1)
             self.assertTrue(u.from_peer(dest, u.clean.file_hash(dest)))
 
+    def test_internet_chunks(self):
+        raw = b'a' * 262144 + b'tail'
+        digest = u.hashlib.sha256(raw).hexdigest()
+        hashes = [u.hashlib.sha256(block).hexdigest() for block in (raw[:-4], raw[-4:])]
+        path = self.root / 'archive'
+        index = self.root / 'Packages'
+        index.write_text(f'X-Panopt-Linux: {len(raw)} {digest} ' + ' '.join(hashes))
+        def respond(*args, **kwargs):
+            kwargs['stdout'].write(raw)
+        with patch.object(u.subprocess, 'run', side_effect=respond) as run:
+            self.assertTrue(u.internet_peer('native', self.root, path, digest))
+            self.assertFalse(u.internet_peer('docker', self.root, path, '0'*64))
+            self.assertEqual(run.call_count, 1)
+            index.write_text(index.read_text().replace(hashes[1], '0'*64))
+            self.assertFalse(u.internet_peer('docker', self.root, path, digest))
+
     def test_wrong_volume(self):
         item = {'Mounts': [{'Destination': '/data', 'Name': 'another', 'RW': True}]}
         with patch.object(u, 'compose', return_value='a'*64), patch.object(u, 'cmd', return_value=json.dumps([item])):
