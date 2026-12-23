@@ -16,6 +16,8 @@
 !packages.txt
 !SHA256SUMS
 !SHA256SUMS.sig
+!DEB-SHA256SUMS
+!DEB-SHA256SUMS.sig
 !release.pem
 !docs/
 !docs/*.md

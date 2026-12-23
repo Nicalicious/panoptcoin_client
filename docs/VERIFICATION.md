@@ -1,5 +1,18 @@
 # Verify Linux 0.3.32
 
+## Desktop package
+
+Download `DEB-SHA256SUMS`, `DEB-SHA256SUMS.sig`, `release.pem` and `PanoptCoin-0.3.32-amd64.deb` from the [same release](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.32). Check the public key against the [official website](https://www.panoptcoin.com/downloads#linux-help) first. Both commands must succeed.
+
+```sh
+openssl pkeyutl -verify -pubin -inkey release.pem -rawin -in DEB-SHA256SUMS -sigfile DEB-SHA256SUMS.sig
+sha256sum -c DEB-SHA256SUMS
+```
+
+SHA-256 `f7554ea1952871f856e4ca6f952e5a516a78745e84276b2aad9f47c9e4f78a2b` (54,814,336 bytes).
+
+## Archive
+
 [Release v0.3.32](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.32) · [Official verification values](https://www.panoptcoin.com/downloads#linux-help)
 
 **panopt-linux-x64-0.3.32.tar.gz** · 49,987,557 bytes

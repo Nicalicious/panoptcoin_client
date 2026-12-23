@@ -6,13 +6,27 @@
 
 Run a self-hosted cryptocurrency wallet, validate payments on your own blockchain node and optionally mine with your CPU. Your wallet keys stay under your control. No PANOPT account, paid service or dedicated GPU is required.
 
-[Website](https://www.panoptcoin.com/) · [Install](#docker-recommended) · [Check the download](docs/VERIFICATION.md) · [Official downloads](https://www.panoptcoin.com/downloads#linux-help) · [Support](SUPPORT.md) · [Security](SECURITY.md)
+[Website](https://www.panoptcoin.com/) · [Install](#linux-desktop) · [Check the download](docs/VERIFICATION.md) · [Official downloads](https://www.panoptcoin.com/downloads#linux-help) · [Support](SUPPORT.md) · [Security](SECURITY.md)
 
 ![Linux console showing recent blocks, connected peers and network activity](screenshots/overview.png)
 
 *Illustrative 0.3.6 console. All balances, addresses, blocks, worker names and performance figures in this guide are synthetic. Never send funds to an example address or QR code.*
 
-## Docker (recommended)
+## Linux desktop
+
+[Download Panopt Coin 0.3.32 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.32/PanoptCoin-0.3.32-amd64.deb)
+
+1. Check the [signed desktop checksum](docs/VERIFICATION.md). Close any existing PANOPT console on this computer.
+2. Open the package in your software installer and choose Install.
+3. Open **Panopt Coin** from Applications. The desktop window starts a local node and connects to your console. Unlock or create your wallet there.
+
+Tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.32-amd64.deb`.
+
+Close the app before installing a newer .deb. This package does not add an APT source. The desktop app shares the native user data directory at `~/.local/share/panopt-client`. Docker storage is separate. Removing the package preserves your user data. Back up the wallet separately.
+
+<a id="docker-recommended"></a>
+
+## Docker for servers
 
 One container runs the node, wallet service and local HTTPS console. It builds locally from the signed release. No other PANOPT server to set up. Check [hardware and storage](docs/REQUIREMENTS.md) before starting.
 

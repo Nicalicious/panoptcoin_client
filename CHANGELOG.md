@@ -2,6 +2,8 @@
 
 ## 0.3.32
 
+Add the desktop .deb with a menu launcher, a private local console window and separate signed checksums.
+
 Refresh the signed Linux runtime and desktop assets. The installer recognizes 0.3.31 as a rollback version.
 
 ## 0.3.31

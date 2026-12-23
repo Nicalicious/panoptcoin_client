@@ -4,6 +4,8 @@ This repository distributes installation scripts, Docker configuration, document
 
 ## Linux 0.3.32 inventory
 
+The desktop .deb also includes private Boost 1.74 and ICU 72 libraries from Debian 12. Their notices are included at /usr/share/doc/panopt-coin/copyright. GTK and WebKitGTK are supplied by the system package manager.
+
 Preserve original license texts, attribution, conditions and disclaimers. Paths below are relative to the extracted panopt directory.
 
 - Inherited Monero components carry the three-clause BSD terms in notices/Core. RandomX and LMDB have their own notices in notices/randomx and notices/liblmdb.
