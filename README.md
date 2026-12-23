@@ -79,6 +79,15 @@ Leave it running. In a second terminal, get the fingerprint and code, then follo
 
 Choose one installation method. They use separate data directories and the same port.
 
+## Automatic updates for native and Docker
+
+From your original checkout, run **one** command as the installing user. Close the manual native console first. Leave the Docker container running.
+
+- Native Debian 12 — `git pull --ff-only && python3 -I -B update.py enroll native`
+- Docker Compose — `git pull --ff-only && python3 -I -B update.py enroll docker`
+
+Back up first. Enrollment starts a user service for native installs and checks Stable immediately for both methods. Updates restart the console. See [requirements, rollback and optional LAN sharing](docs/OPERATIONS.md#automatic-updates).
+
 ## Your first wallet
 
 1. Open **Wallet → Create a wallet**. Choose a unique password and store it separately from your backup. The console code only grants console access.

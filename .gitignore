@@ -30,3 +30,4 @@
 !screenshots/*.png
 !cleanup.py
 !release-inventory.json
+!update.py

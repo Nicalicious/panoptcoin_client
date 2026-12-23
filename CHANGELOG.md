@@ -2,6 +2,8 @@
 
 ## 0.3.32
 
+Native and Docker users can now enroll in automatic Stable updates with rollback and optional LAN archive sharing.
+
 Package revision 0.3.32-1 adds automatic Stable updates through signed APT metadata.
 
 Add the desktop .deb with a menu launcher, a private local console window and separate signed checksums.

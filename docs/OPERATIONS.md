@@ -36,7 +36,29 @@ Back up in Wallet before every upgrade. Prefer the encrypted .panoptbackup bundl
 
 If interrupted during a payment, inspect Transactions before retrying. Do not resend just because the browser disconnected. Lock the wallet and console separately when finished. Configure inactivity locking in Maintenance.
 
+## Automatic updates
+
+Use the [enrollment command](../README.md#automatic-updates-for-native-and-docker) for your installation. Use a trusted checkout with the original installer files, a systemd user session, Python 3.9 or newer, curl, gpgv and OpenSSL 3. Use the default local Docker context and the stock panopt-client project. Customized deployments should keep their existing upgrade procedure. The service checks at enrollment, after user manager startup and approximately every four hours. On always-on servers, use `loginctl enable-linger "$USER"` if permitted so the user manager stays running after logout.
+
+Native enrollment selects the highest recognized unmodified installation in ~/.local/opt and starts panopt-native.service. Use `systemctl --user stop panopt-native.service` or `systemctl --user start panopt-native.service` instead of launching the versioned executable. Docker keeps the original panopt-client_client volume. Updates briefly interrupt the console and mining. A locked wallet may need unlocking again. Back up before enrolling.
+
+- Schedule — `systemctl --user list-timers panopt-stable.timer`
+- Check now — `systemctl --user start panopt-stable.service`
+- Logs — `journalctl --user -u panopt-stable.service -n 40`
+- Pause — `systemctl --user disable --now panopt-stable.timer`
+- Resume — `systemctl --user enable --now panopt-stable.timer`
+
+The updater authenticates the Stable version through the signed APT index and verifies the matching signed Linux checksum and archive. It uses a local copy of the installer tools. It never pulls executable scripts during scheduled checks. If a future release changes system requirements or the build recipe, review the release notes and rerun enrollment. Keep the checkout for manual operations.
+
+A failed startup triggers an attempt to restore the previous program or image and holds the failed version. After reviewing the logs and resolving the issue, run `python3 -I -B ~/.local/state/panopt-installer/stable/update.py retry`. Recovery never rewinds wallet or blockchain data. If storage compatibility is uncertain, stop and restore a verified backup separately. Cleanup retains a previous recognized version and skips unknown, modified or busy files. Shared Docker build cache is left alone.
+
+### Optional LAN sharing
+
+On a trusted LAN only, replace 192.168.1.20 with the enrolled seed computer's LAN address. Run `systemctl --user enable --now panopt-peer@192.168.1.20.service` on that computer after its first successful check. On a second enrolled computer, put the seed address alone on a line in `~/.local/state/panopt-installer/stable/peers`. Up to six addresses are tried. The seed serves the current public archive by SHA-256 over HTTP on TCP 39876. Restrict access to trusted peers. Never forward this port to the internet. Downloads still need the signed online metadata. A missing or invalid peer copy falls back to HTTPS. Stop sharing with `systemctl --user disable --now panopt-peer@192.168.1.20.service`.
+
 ## Updating
+
+For manual installations only. Pause scheduled checks and stop the native service before switching methods.
 
 Review [Linux releases](../CHANGELOG.md) first. Stop active mining, verify the backup and keep the old version available. From the original checkout, run `git pull --ff-only`. Review the changes, check the release key again and run `sh install.sh verify`. The installer makes one attempt per invocation. An interrupted download can be retried. After any interruption check the running version before continuing.
 
