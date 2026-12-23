@@ -1,7 +1,7 @@
 #!/bin/sh
 # Run from the release directory. Used by both the installer and Docker build.
 set -eu
-version=0.3.31
+version=0.3.32
 archive=panopt-linux-x64-$version.tar.gz
 size=49987557
 keyhash=ca297aed7f4d449b485677a027ed50b4bba57300a5dae1b8bd477608bde0d32d

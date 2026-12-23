@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.32
+
+Refresh the signed Linux runtime and desktop assets. The installer recognizes 0.3.31 as a rollback version.
+
 ## 0.3.31
 
 Resume mining rewards from the last verified block in the encrypted wallet. The installer now recognizes all ten published archives for cleanup and retains one rollback.
