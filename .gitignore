@@ -18,6 +18,8 @@
 !SHA256SUMS.sig
 !DEB-SHA256SUMS
 !DEB-SHA256SUMS.sig
+!APT-SHA256SUMS
+!APT-SHA256SUMS.sig
 !release.pem
 !docs/
 !docs/*.md

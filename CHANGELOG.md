@@ -2,6 +2,8 @@
 
 ## 0.3.32
 
+Package revision 0.3.32-1 adds automatic Stable updates through signed APT metadata.
+
 Add the desktop .deb with a menu launcher, a private local console window and separate signed checksums.
 
 Refresh the signed Linux runtime and desktop assets. The installer recognizes 0.3.31 as a rollback version.
