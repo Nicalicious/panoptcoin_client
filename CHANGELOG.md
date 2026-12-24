@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.38
+
+Linux can now try two direct Connect paths alongside native peers. **Network diversity** shows how many public network groups your node can distinguish. **Limited visibility** can appear while connected and synced. It does not prove an outage or an attack.
+
 ## 0.3.37
 
 Open **Mining** for this computer. In Expert mode, select **My Fleet** directly in the sidebar. The new fleet icon makes the two views easier to tell apart. On a paired worker, expand **Manager permissions** to review CPU and thread limits and control payout access.
