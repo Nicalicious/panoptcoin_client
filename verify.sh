@@ -1,9 +1,9 @@
 #!/bin/sh
 # Run from the release directory. Used by both the installer and Docker build.
 set -eu
-version=0.3.38
+version=0.3.39
 archive=panopt-linux-x64-$version.tar.gz
-size=57061459
+size=57062067
 keyhash=ca297aed7f4d449b485677a027ed50b4bba57300a5dae1b8bd477608bde0d32d
 fail() { echo "PANOPT: $*" >&2; exit 1; }
 digest() { sha256sum < "$1" 2>/dev/null || fail 'Cannot read release file.'; }

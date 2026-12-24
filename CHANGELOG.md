@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.39
+
+Home now shows compact **Connectivity** and **Network diversity** readings. Hover, focus with the keyboard or tap a reading to see its explanation. The change leaves peer selection and wallet storage unchanged.
+
 ## 0.3.38
 
 Linux can now try two direct Connect paths alongside native peers. **Network diversity** shows how many public network groups your node can distinguish. **Limited visibility** can appear while connected and synced. It does not prove an outage or an attack.
