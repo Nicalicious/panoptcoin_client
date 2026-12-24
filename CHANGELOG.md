@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.36
+
+Open **Expert** and choose **My Fleet** on a paired worker to see the connected fleet, hash rate and session rewards. Update the manager and workers to 0.3.36 for this read-only view. Existing remote controls still require permission on each worker.
+
 ## 0.3.34
 
 In Settings, choose Check for updates, then Update and restart when a new Stable version is available. Debian desktop users may see a system authorization prompt. Native and Docker users need automatic updates enabled. For Docker, repeat enrollment once with the updated checkout to enable the button.
