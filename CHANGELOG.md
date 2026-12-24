@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.37
+
+Open **Mining** for this computer. In Expert mode, select **My Fleet** directly in the sidebar. The new fleet icon makes the two views easier to tell apart. On a paired worker, expand **Manager permissions** to review CPU and thread limits and control payout access.
+
 ## 0.3.36
 
 Open **Expert** and choose **My Fleet** on a paired worker to see the connected fleet, hash rate and session rewards. Update the manager and workers to 0.3.36 for this read-only view. Existing remote controls still require permission on each worker.
