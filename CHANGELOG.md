@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.41
+
+Open **Expert → My Fleet** to see the local network address of each connected miner when available. The dashboard refreshes the address when a host reconnects. Worker permissions and payout settings are unchanged.
+
 ## 0.3.39
 
 Home now shows compact **Connectivity** and **Network diversity** readings. Hover, focus with the keyboard or tap a reading to see its explanation. The change leaves peer selection and wallet storage unchanged.
