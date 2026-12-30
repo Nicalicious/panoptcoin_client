@@ -1,0 +1,135 @@
+<p align="center"><img src="screenshots/mark.png" width="88" alt="PANOPT gold eye"></p>
+
+# PANOPT Coin for Linux
+
+**PNPT · Linux x64 · [0.3.39 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.39)**
+
+Run a self-hosted cryptocurrency wallet, validate payments on your own blockchain node and optionally mine with your CPU. Your wallet keys stay under your control. No PANOPT account, paid service or dedicated GPU is required.
+
+[Website](https://www.panoptcoin.com/) · [Install](#linux-desktop) · [Check the download](docs/VERIFICATION.md) · [Official downloads](https://www.panoptcoin.com/downloads#linux-help) · [Support](SUPPORT.md) · [Security](SECURITY.md)
+
+![Linux console showing recent blocks, connected peers and network activity](screenshots/overview.png)
+
+*Illustrative 0.3.6 console. All balances, addresses, blocks, worker names and performance figures in this guide are synthetic. Never send funds to an example address or QR code.*
+
+## Linux desktop
+
+[Download Panopt Coin 0.3.39 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.39/PanoptCoin-0.3.39-1-amd64.deb)
+
+1. Check the [signed desktop checksum](docs/VERIFICATION.md). Close any existing PANOPT console on this computer.
+2. Open the package in your software installer and choose Install.
+3. Open **Panopt Coin** from Applications. The desktop window starts a local node and connects to your console. Unlock or create your wallet there.
+
+The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.39-1-amd64.deb`.
+
+New installations include automatic Stable updates from the signed APT repository at https://updates.panoptcoin.com/apt/. If you installed the original 0.3.32 package, close the app and [enable updates once](https://www.panoptcoin.com/linux#automatic-updates).
+
+On systemd desktops the timer checks after startup and about every four hours. For the first upgrade from an older launcher, close Panopt Coin before the timer runs. Future updates can download while the app is open. When idle, the app offers a one-minute restart countdown and a 15-minute postponement. Package holds are respected. To stop the timer, run `sudo systemctl disable --now panopt-coin-update.timer`. Regular system upgrades can still update the app. To hold the version, use `sudo apt-mark hold panopt-coin` and later `sudo apt-mark unhold panopt-coin`.
+
+The desktop app shares the native user data directory at `~/.local/share/panopt-client`. Docker storage is separate. Removing the package preserves your user data. Back up the wallet separately.
+
+<a id="docker-recommended"></a>
+
+## Docker for servers
+
+One container runs the node, wallet service and local HTTPS console. It builds locally from the signed release. No other PANOPT server to set up. Check [hardware and storage](docs/REQUIREMENTS.md) before starting.
+
+Use a trusted Linux x86-64 host with Docker Engine, Compose v2 or newer, Git, curl, CA certificates, OpenSSL 3, util-linux, diffutils and GNU coreutils. Use a current patched Docker release. Prefer Engine 28 or newer for loopback isolation. Run as a user with permission to use Docker.
+
+```sh
+git clone https://github.com/Nicalicious/panoptcoin_client.git
+cd panoptcoin_client
+```
+
+Before running code, check the repository URL and [compare the signing key](docs/VERIFICATION.md) with the official download page. Then run
+
+```sh
+sh install.sh docker
+docker compose -p panopt-client ps
+```
+
+Allow about a minute for services to start. In a private terminal on the host, run
+
+```sh
+docker compose -p panopt-client exec panopt /opt/panopt/panopt --show-certificate
+docker compose -p panopt-client exec panopt /opt/panopt/panopt --show-access
+```
+
+Open **https://127.0.0.1:38795** on that computer. Compare the certificate’s SHA-256 fingerprint with the first command before trusting the local certificate. Stop if they differ. Enter the private access code from the second command. [Using a remote host?](docs/OPERATIONS.md#remote-access)
+
+**Never use `docker compose down -v` or prune the data volume. This can permanently destroy wallets.** Keep an independently verified encrypted backup outside the host.
+
+## Native Debian 12
+
+For Debian 12 x86-64 without Docker, use the same clone and key check above. Inspect [packages.txt](packages.txt) first. Install the prerequisites listed above except Docker and Compose, plus tar and gzip.
+
+```sh
+sudo apt-get update
+xargs sudo apt-get install -y --no-install-recommends < packages.txt
+sh install.sh native
+~/.local/opt/panopt-0.3.39/panopt
+```
+
+Leave it running. In a second terminal, get the fingerprint and code, then follow the same browser steps.
+
+```sh
+~/.local/opt/panopt-0.3.39/panopt --show-certificate
+~/.local/opt/panopt-0.3.39/panopt --show-access
+```
+
+Choose one installation method. They use separate data directories and the same port.
+
+## Update from Settings
+
+In Settings, choose Check for updates, then Update and restart when a new Stable version is available. Debian desktop users may see a system authorization prompt. Native and Docker users need automatic updates enabled. For Docker, repeat enrollment once with the updated checkout to enable the button.
+
+## Automatic updates for native and Docker
+
+From your original checkout, run **one** command as the installing user. Close the manual native console first. Leave the Docker container running.
+
+- Native Debian 12 — `git pull --ff-only && python3 -I -B update.py enroll native`
+- Docker Compose — `git pull --ff-only && python3 -I -B update.py enroll docker`
+
+Back up first. Enrollment starts a user service for native installs and checks Stable immediately for both methods. Updates restart the console. See [requirements, rollback and internet peer sharing](docs/OPERATIONS.md#automatic-updates).
+
+## Your first wallet
+
+1. Open **Wallet → Create a wallet**. Choose a unique password and store it separately from your backup. The console code only grants console access.
+2. Select **Back up wallet**, choose an encrypted backup, then use **Verify backup**. [Practice recovery](docs/OPERATIONS.md#wallet-recovery) before relying on the wallet.
+3. Let the node verify blocks and the wallet scan them. A partial balance can change during synchronization. Use **Send & receive** for payment requests. Review the destination, amount and fee before confirming.
+
+## CPU mining
+
+![Mining activity, threads and confirmed wallet rewards](screenshots/mining.png)
+
+On Home, hover over **Connectivity** or **Network diversity**, focus it with the keyboard or tap it to see what the reading means.
+
+**Network diversity** shows how many public network groups your node can distinguish on outgoing connections. **Limited visibility** means it can verify fewer than two groups. A synced node can still show this label. Different groups can share an operator.
+
+Mining is off initially. Once synchronized, select **Mining**, check your payout address, choose a modest thread count and CPU limit, then start. RandomX CPU mining uses electricity and memory. Hash rate measures work. Rewards depend on finding blocks and are never guaranteed.
+
+Open **Expert** and choose **My Fleet**. On a paired worker, open **Manager permissions** to review thread and CPU limits, payout sharing and payout changes. When both computers run 0.3.36 or later, a connected worker can see the fleet dashboard. The dashboard shows machine labels, online status, mining speed and session rewards. It gives the worker no control over other computers. Each worker controls its own permissions. Check payout addresses separately. The standard Docker setup publishes only the local console. It does not configure cross-host fleet networking.
+
+[See all 11 screens](docs/GALLERY.md) · [Mining guide](https://www.panoptcoin.com/mining) · [Explore blocks](https://www.panoptcoin.com/core)
+
+## Keep your installation safe
+
+- [Start, stop, update and recover](docs/OPERATIONS.md) · [Wallet guide](https://www.panoptcoin.com/wallet-guide)
+- [Requirements and measurements](docs/REQUIREMENTS.md) · [Installation help and FAQ](SUPPORT.md)
+- [Linux changes](CHANGELOG.md) · [Release notes](https://www.panoptcoin.com/patch-notes) · [Documentation](https://www.panoptcoin.com/documentation)
+- [Security and transparency](https://www.panoptcoin.com/transparency) · [Report privately](SECURITY.md) · [Contribute](CONTRIBUTING.md)
+
+## Release scope
+
+This repository contains public Linux installation files, deployment configuration, verification material and documentation. Application source is maintained separately while preparation for a reviewed public source release continues. See [roadmap](ROADMAP.md) and [licensing and notices](NOTICES.md).
+
+This is alpha software. Use disposable test wallets while evaluating it. Independent security review, reproducible builds and wider hardware validation remain open. No guarantee of anonymity, exchange availability or financial return is made.
+
+
+## Update storage
+
+Use the current checkout and run the installer as your normal user. Python 3.9 or newer enables automatic cleanup after installation. Run `sh install.sh cleanup` to check existing native installations without reinstalling.
+
+The installer checks every listed release in the checkout and ~/.local/opt. It keeps the current release and the newest verified older release for each type of file. It skips newer, busy, modified or unidentified programs. Historical fingerprints cover released Linux x64 archives starting with 0.3.6. Running with an older checkout cannot remove newer versions.
+
+Docker cleanup checks Compose ownership, the running container and the image build history. The previous image gets a panopt-client-rollback tag. Other tags and images referenced by containers are protected. This does not prune shared build cache or volumes. Wallet data, blockchain storage and the peer update cache are outside the cleanup inventory.
