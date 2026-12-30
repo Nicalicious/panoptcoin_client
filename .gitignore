@@ -1,0 +1,16 @@
+*
+!.gitignore
+!.gitattributes
+!.dockerignore
+!README.md
+!compose.yaml
+!Dockerfile
+!install.sh
+!packages.txt
+!SHA256SUMS
+!SHA256SUMS.sig
+!release.pem
+!screenshots/
+!screenshots/wallet.png
+!screenshots/payments.png
+!screenshots/maintenance.png
