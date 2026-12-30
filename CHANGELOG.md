@@ -1,0 +1,41 @@
+# Linux changes
+
+## 0.3.28
+
+Improves contrast in the fleet and activity views, puts App updates first in Settings and enables market prices by default unless previously turned off.
+
+## 0.3.27 - December 21, 2026
+
+Review a payment with the saved recipient name and address. After sending to a new address, choose Add contact to open the editor with the address filled in. The wallet also checks for accidental self-payments.
+
+## 0.3.23 - December 19, 2026
+
+Copy a payment link from Receive or paste one into Send. Check the recipient and amount before confirming. The address and optional amount are in the URL fragment, which browsers omit from the HTTP request. Anyone with the link can read them.
+
+## 0.3.22 - December 19, 2026
+
+Use Settings to remember a phone on your local network and choose its fleet permissions. The manager reports daily estimates and can authorize payout address changes on compatible workers. Existing links need a new pairing to grant new permissions. Back up before upgrading.
+
+## 0.3.18 - December 18, 2026
+
+Unlocking a saved wallet shows its last available balance while the wallet checks for newer blocks. Sending still requires a current wallet. No changes to the native node, wallet RPC or consensus. Back up before upgrading.
+
+## 0.3.13 - December 18, 2026
+
+The console now uses local time by default with a UTC option. It keeps mining totals visible during refreshes, simplifies payment review and preserves fleet CPU choices. Back up your wallet before upgrading.
+
+## 0.3.7 · December 17, 2026
+
+Mining now shows network difficulty next to the latest block and connected peers. Hover over the value or focus it with the keyboard for an explanation. A dash means the current value is unavailable or the node is still catching up. The same signed archive works for Docker Compose and native Debian 12 x64 installations. The native node, wallet and network rules are unchanged.
+
+[Update instructions](docs/OPERATIONS.md) · [Verify the release](docs/VERIFICATION.md)
+
+## 0.3.6 · December 17, 2026
+
+First public Linux x64 distribution with Docker Compose and native Debian 12 installation, local HTTPS console, node, wallet and optional CPU mining. The application includes simplified payment recovery navigation, Maintenance updates and a support report.
+
+### Installation files · December 17, 2026
+
+The updated checkout authenticates the exact release, checks cached downloads, preserves rejected files, verifies temporary downloads before publication and guards against overlapping installs. Native extraction uses staging. Docker also authenticates the manifest during the build.
+
+The signed application archive is unchanged. Existing 0.3.6 installations need no binary replacement for this installer fix. Pull the updated checkout before the next installation. Release-tag source snapshots retain the original installer. No change to wallet format or consensus. Other architectures and automated Linux upgrades remain outside this release.
