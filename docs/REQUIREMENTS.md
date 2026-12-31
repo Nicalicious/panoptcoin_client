@@ -1,6 +1,6 @@
 # Linux compatibility and sizing
 
-| Component | Evidence for 0.3.86 |
+| Component | Evidence for 0.3.87 |
 |---|---|
 | CPU | Linux x86-64. No dedicated GPU required. Minimum and recommended cores, CPU generation and instruction-set coverage beyond the test hosts remain unverified. |
 | Docker | Linux with Engine and Compose v2 or later. Tested Engine 28.5.1 with Compose 2.40.1. Prefer a patched Engine 28+ for loopback isolation. Minimum supported Engine version pending. |
@@ -21,7 +21,7 @@ For VMs, use persistent local storage and avoid CPU or memory overcommit. A NAS 
 
 On a disposable host, record release, OS family, CPU class, assigned cores, RAM and storage type. Record the starting height, time and disk allocation. Repeat at full sync and after a fixed block interval. Measure idle node, open wallet scan and mining separately with consistent thread counts, CPU limits and duration. Compare several runs and report ranges. Record wall power only with a meter. Do not extrapolate profit. Remove identifiers before sharing results.
 
-## 0.3.86 release checks
+## 0.3.87 release checks
 
 Two builds produced identical native archives and Debian packages. The native
 and Docker checks used isolated storage and no external network. They covered

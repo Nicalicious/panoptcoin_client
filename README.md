@@ -2,7 +2,7 @@
 
 # PANOPT Coin for Linux
 
-**PNPT · Linux x64 · [0.3.86 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.86)**
+**PNPT · Linux x64 · [0.3.87 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.87)**
 
 Run a self-hosted cryptocurrency wallet, validate payments on your own blockchain node and optionally mine with your CPU. Your wallet keys stay under your control. No PANOPT account, paid service or dedicated GPU is required.
 
@@ -14,13 +14,13 @@ Run a self-hosted cryptocurrency wallet, validate payments on your own blockchai
 
 ## Linux desktop
 
-[Download Panopt Coin 0.3.86 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.86/PanoptCoin-0.3.86-1-amd64.deb)
+[Download Panopt Coin 0.3.87 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.87/PanoptCoin-0.3.87-1-amd64.deb)
 
 1. Check the [signed desktop checksum](docs/VERIFICATION.md). Close any existing PANOPT console on this computer.
 2. Open the package in your software installer and choose Install.
 3. Open **Panopt Coin** from Applications. The desktop window starts a local node and connects to your console. Unlock or create your wallet there.
 
-The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.86-1-amd64.deb`.
+The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.87-1-amd64.deb`.
 
 New installations include automatic Stable updates from the signed APT repository at https://updates.panoptcoin.com/apt/. If you installed the original 0.3.32 package, close the app and [enable updates once](https://www.panoptcoin.com/linux#automatic-updates).
 
@@ -126,14 +126,14 @@ For Debian 12 x86-64 without Docker, use the same clone and key check above. Ins
 sudo apt-get update
 xargs sudo apt-get install -y --no-install-recommends < packages.txt
 sh install.sh native
-~/.local/opt/panopt-0.3.86/panopt
+~/.local/opt/panopt-0.3.87/panopt
 ```
 
 Leave it running. In a second terminal, get the fingerprint and code, then follow the same browser steps.
 
 ```sh
-~/.local/opt/panopt-0.3.86/panopt --show-certificate
-~/.local/opt/panopt-0.3.86/panopt --show-access
+~/.local/opt/panopt-0.3.87/panopt --show-certificate
+~/.local/opt/panopt-0.3.87/panopt --show-access
 ```
 
 Choose one installation method. They use separate data directories and the same port.
