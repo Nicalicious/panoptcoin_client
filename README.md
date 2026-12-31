@@ -2,7 +2,7 @@
 
 # PANOPT Coin for Linux
 
-**PNPT · Linux x64 · [0.3.80 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.80)**
+**PNPT · Linux x64 · [0.3.82 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.82)**
 
 Run a self-hosted cryptocurrency wallet, validate payments on your own blockchain node and optionally mine with your CPU. Your wallet keys stay under your control. No PANOPT account, paid service or dedicated GPU is required.
 
@@ -14,13 +14,13 @@ Run a self-hosted cryptocurrency wallet, validate payments on your own blockchai
 
 ## Linux desktop
 
-[Download Panopt Coin 0.3.80 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.80/PanoptCoin-0.3.80-1-amd64.deb)
+[Download Panopt Coin 0.3.82 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.82/PanoptCoin-0.3.82-1-amd64.deb)
 
 1. Check the [signed desktop checksum](docs/VERIFICATION.md). Close any existing PANOPT console on this computer.
 2. Open the package in your software installer and choose Install.
 3. Open **Panopt Coin** from Applications. The desktop window starts a local node and connects to your console. Unlock or create your wallet there.
 
-The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.80-1-amd64.deb`.
+The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.82-1-amd64.deb`.
 
 New installations include automatic Stable updates from the signed APT repository at https://updates.panoptcoin.com/apt/. If you installed the original 0.3.32 package, close the app and [enable updates once](https://www.panoptcoin.com/linux#automatic-updates).
 
@@ -40,6 +40,14 @@ In the installed desktop, open **Settings → Launch preferences**. Select **Sta
 The desktop app shares the native user data directory at `~/.local/share/panopt-client`. Docker storage is separate. Removing the package preserves your user data. Back up the wallet separately.
 
 <a id="docker-recommended"></a>
+
+## Wallet QR import on Android
+
+Open **Link phone** in your trusted HTTPS console. Choose one wallet and use
+a separate backup passphrase. On Android 0.1.90, open **Import wallet** and
+scan the encrypted QR sequence. Keep the QR images and passwords private.
+Linux needs no new listener or firewall exception for these frames. The
+encrypted backup file remains available for larger wallets.
 
 ## Web GUI on a desktop
 
@@ -118,14 +126,14 @@ For Debian 12 x86-64 without Docker, use the same clone and key check above. Ins
 sudo apt-get update
 xargs sudo apt-get install -y --no-install-recommends < packages.txt
 sh install.sh native
-~/.local/opt/panopt-0.3.80/panopt
+~/.local/opt/panopt-0.3.82/panopt
 ```
 
 Leave it running. In a second terminal, get the fingerprint and code, then follow the same browser steps.
 
 ```sh
-~/.local/opt/panopt-0.3.80/panopt --show-certificate
-~/.local/opt/panopt-0.3.80/panopt --show-access
+~/.local/opt/panopt-0.3.82/panopt --show-certificate
+~/.local/opt/panopt-0.3.82/panopt --show-access
 ```
 
 Choose one installation method. They use separate data directories and the same port.

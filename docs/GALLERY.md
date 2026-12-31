@@ -1,6 +1,6 @@
-# PANOPT Linux console · 0.3.80
+# PANOPT Linux console · 0.3.82
 
-These desktop captures use illustrative data. Linux shares the same Fleet
+These 0.3.80 desktop captures use illustrative data. Linux shares the same Fleet
 and mining controls. Browser access and startup options vary by installation.
 
 Open **My Fleet** below **Mining** in Basic or Expert. Expand **Fleet

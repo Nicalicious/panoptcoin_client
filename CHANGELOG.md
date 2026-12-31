@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.82
+
+The HTTPS console can show an encrypted wallet QR sequence for Android 0.1.90. Use Link phone and scan all frames without opening another port. Existing wallet files and Fleet pairings are preserved.
+
 ## 0.3.80
 
 Set a paired miner’s hours in My Fleet after enabling remote scheduling on that computer. Each miner uses its own local clock. Automation can distinguish scheduled waits, manual pauses and cached node status.
