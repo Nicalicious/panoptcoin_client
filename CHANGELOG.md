@@ -1,5 +1,10 @@
 # Linux changes
 
+## 0.3.83
+
+Keep Linux in sync with the corrected Windows release. Encrypted QR import
+continues to use the existing HTTPS console on Linux.
+
 ## 0.3.82
 
 The HTTPS console can show an encrypted wallet QR sequence for Android 0.1.90. Use Link phone and scan all frames without opening another port. Existing wallet files and Fleet pairings are preserved.

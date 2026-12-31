@@ -4,7 +4,7 @@ Sign in to GitHub and [report a vulnerability privately](https://github.com/Nica
 
 **Reporting is voluntary and unpaid.** PANOPT has no bug bounty program and offers no cash, PNPT or other financial incentives for reports.
 
-The current Linux release under review is 0.3.82. No long-term support or security certification is implied. Report issues in older versions if they may affect current users.
+The current Linux release under review is 0.3.83. No long-term support or security certification is implied. Report issues in older versions if they may affect current users.
 
 Include the affected product and version, installation method if relevant, expected behavior, impact and minimal steps using disposable data. State whether the issue involves wallet access, consensus validation, release verification or installation. Never test against live funds or other operators.
 
