@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.89
+
+Paired miners can adjust, start and stop their own miner or select several allowed hosts together. The Debian launcher remembers whether mining was running across subsequent updates and waits for sync. An older launcher may require one manual start during this upgrade. Connect adds return connections for compatible peers behind separate routers.
+
 ## 0.3.87
 
 Linux remembers public peers across restarts and can accept two incoming Connect sessions through its local listener. The wallet and node control ports remain private.

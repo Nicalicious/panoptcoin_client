@@ -2,7 +2,7 @@
 
 # PANOPT Coin for Linux
 
-**PNPT · Linux x64 · [0.3.87 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.87)**
+**PNPT · Linux x64 · [0.3.89 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.89)**
 
 Run a self-hosted cryptocurrency wallet, validate payments on your own blockchain node and optionally mine with your CPU. Your wallet keys stay under your control. No PANOPT account, paid service or dedicated GPU is required.
 
@@ -14,13 +14,13 @@ Run a self-hosted cryptocurrency wallet, validate payments on your own blockchai
 
 ## Linux desktop
 
-[Download Panopt Coin 0.3.87 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.87/PanoptCoin-0.3.87-1-amd64.deb)
+[Download Panopt Coin 0.3.89 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.89/PanoptCoin-0.3.89-1-amd64.deb)
 
 1. Check the [signed desktop checksum](docs/VERIFICATION.md). Close any existing PANOPT console on this computer.
 2. Open the package in your software installer and choose Install.
 3. Open **Panopt Coin** from Applications. The desktop window starts a local node and connects to your console. Unlock or create your wallet there.
 
-The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.87-1-amd64.deb`.
+The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.89-1-amd64.deb`.
 
 New installations include automatic Stable updates from the signed APT repository at https://updates.panoptcoin.com/apt/. If you installed the original 0.3.32 package, close the app and [enable updates once](https://www.panoptcoin.com/linux#automatic-updates).
 
@@ -126,14 +126,14 @@ For Debian 12 x86-64 without Docker, use the same clone and key check above. Ins
 sudo apt-get update
 xargs sudo apt-get install -y --no-install-recommends < packages.txt
 sh install.sh native
-~/.local/opt/panopt-0.3.87/panopt
+~/.local/opt/panopt-0.3.89/panopt
 ```
 
 Leave it running. In a second terminal, get the fingerprint and code, then follow the same browser steps.
 
 ```sh
-~/.local/opt/panopt-0.3.87/panopt --show-certificate
-~/.local/opt/panopt-0.3.87/panopt --show-access
+~/.local/opt/panopt-0.3.89/panopt --show-certificate
+~/.local/opt/panopt-0.3.89/panopt --show-access
 ```
 
 Choose one installation method. They use separate data directories and the same port.
@@ -165,6 +165,8 @@ Back up first. Enrollment starts a user service for native installs and checks S
 On Home, hover over **Connectivity** or **Network diversity**, focus it with the keyboard or tap it to see what the reading means.
 
 **Network diversity** shows how many public network groups your node can distinguish on outgoing connections. **Limited visibility** means it can verify fewer than two groups. A synced node can still show this label. Different groups can share an operator.
+
+Connect supports return connections between compatible peers behind different routers. Update both sides to 0.3.88 or later to use this path. The tracker introduces peers. Traffic flows directly between them when their routers allow it.
 
 The node remembers recent public peers. For a fresh start without the default services, put a full-network `peer-contacts.json` from an independent operator in `~/.local/share/panopt-client` or the Docker `/data` volume before launch. Set `PANOPT_DISABLE_CONNECT=1` and `PANOPT_DISABLE_BOOTSTRAP=1` to use direct connections only. Contacts must be reachable public peers. Your node still verifies each block.
 
