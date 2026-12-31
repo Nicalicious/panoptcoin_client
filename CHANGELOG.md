@@ -1,5 +1,9 @@
 # Linux changes
 
+## 0.3.86
+
+Sync missing contacts in either direction, show a saved contact as a QR code and search Fleet members by name or version. The console shows how many distinct public network groups your outgoing connections reach. Debian updates now check the installed version.
+
 ## 0.3.83
 
 Keep Linux in sync with the corrected Windows release. Encrypted QR import

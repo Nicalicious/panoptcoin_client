@@ -1,4 +1,6 @@
-# PANOPT Linux console · 0.3.83
+# PANOPT Linux console screenshots from 0.3.83
+
+These images predate the contact and Fleet controls in 0.3.86.
 
 These 0.3.80 desktop captures use illustrative data. Linux shares the same Fleet
 and mining controls. Browser access and startup options vary by installation.
