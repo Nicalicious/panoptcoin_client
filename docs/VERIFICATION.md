@@ -1,28 +1,28 @@
-# Verify Linux 0.3.90
+# Verify Linux 0.3.94
 
 ## Desktop package
 
-Download `APT-SHA256SUMS`, `APT-SHA256SUMS.sig`, `release.pem` and `PanoptCoin-0.3.90-1-amd64.deb` from the [same release](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.90). Check the public key against the [official website](https://www.panoptcoin.com/downloads#linux-help) first. Both commands must succeed.
+Download `APT-SHA256SUMS`, `APT-SHA256SUMS.sig`, `release.pem` and `PanoptCoin-0.3.94-2-amd64.deb` from the [same release](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.94). Check the public key against the [official website](https://www.panoptcoin.com/downloads#linux-help) first. Both commands must succeed.
 
 ```sh
 openssl pkeyutl -verify -pubin -inkey release.pem -rawin -in APT-SHA256SUMS -sigfile APT-SHA256SUMS.sig
 sha256sum -c APT-SHA256SUMS
 ```
 
-SHA-256 `aa01d9059b92696afb2f4486cd259c50d3d753d8cf0b1e0c08556fa43a63aebd` (64,636,596 bytes).
+SHA-256 `586eadbdfa85ef8ae2ee01588ebd31a523882911ecd555e720193d0db45b4e6b` (58,397,404 bytes).
 
 The separate APT archive signing key has fingerprint `26CFA6C59B212A438F0EA0F9B2513E2AF094C8BF`. Check it with `gpg --show-keys --fingerprint /usr/share/keyrings/panopt-archive-keyring.gpg` after installation.
 
 ## Archive
 
-[Release v0.3.90](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.90) · [Official verification values](https://www.panoptcoin.com/downloads#linux-help)
+[Release v0.3.94](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.94) · [Official verification values](https://www.panoptcoin.com/downloads#linux-help)
 
-**panopt-linux-x64-0.3.90.tar.gz** · 61,738,323 bytes
+**panopt-linux-x64-0.3.94.tar.gz** · 53,414,514 bytes
 
 SHA-256
 
 ```text
-682bd9013b3231b89b5702479b54a180d7c0577a8b7eddd9397f3e5f1633e359
+0518fa32634942aea6f802256cee8099c75f0e0676e631eaedd3f3c926a16ad4
 ```
 
 Raw Ed25519 public key
@@ -52,3 +52,17 @@ sha256sum -c SHA256SUMS
 Expect a successful signature, one line with the exact hash and filename above and an OK for the archive. A hash detects changed bytes. A valid signature authenticates the manifest to the trusted key. Neither audits the program, signs every repository file or proves the binary can be reproduced. Docker and native use the same archive. Linux uses a detached signature separate from Windows update metadata.
 
 If a key changes unexpectedly, stop. A future rotation needs independently authenticated replacement keys, overlap where safe, withdrawal of affected releases and clear rejection of compromised keys. Emergency revocation and independent recovery channels remain planned. Do not trust a replacement key just because it accompanies a new file.
+
+## Check both packages offline
+
+With the verified release checkout, Python 3 and OpenSSL 3, place the
+`.deb` and `.tar.gz` together in a directory. Run the following from the
+checkout, replacing `/path/to/downloads` with that directory.
+
+```sh
+python3 -B tests/artifacts.py /path/to/downloads
+```
+
+This checks the two signed manifests against the downloads, the installed
+file inventory used by cleanup, and the version and size references in
+the Docker recipe and guides. It does not install or start the application.

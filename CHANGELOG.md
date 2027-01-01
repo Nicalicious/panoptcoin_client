@@ -1,5 +1,16 @@
 # Linux changes
 
+## 0.3.94
+
+The Linux desktop package, native archive and Docker build use the same node
+and wallet runtime. On a fresh profile the node targets eight internet peers
+and leaves both bandwidth limits off. Turning on LAN discovery adds up to
+four separate local connections. Existing network preferences take priority.
+
+The Debian package revision is `0.3.94-2`. The application displays `0.3.94`.
+Use the matching signed downloads for this version. Keep an encrypted wallet
+backup before updating.
+
 ## 0.3.90
 
 The local node can keep LAN peers connected during internet recovery. Upload and download limits apply independently. Network status now accounts for verified public peers and expired observations.

@@ -2,7 +2,7 @@
 
 # PANOPT Coin for Linux
 
-**PNPT · Linux x64 · [0.3.90 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.90)**
+**PNPT · Linux x64 · [0.3.94 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.94)**
 
 Run a self-hosted cryptocurrency wallet, validate payments on your own blockchain node and optionally mine with your CPU. Your wallet keys stay under your control. No PANOPT account, paid service or dedicated GPU is required.
 
@@ -18,15 +18,24 @@ On a local node, open **Settings → Network → Bandwidth**. Upload and downloa
 
 Expert mode offers 4–16 outbound internet peers, initially eight. With local discovery enabled, up to four LAN connections have separate capacity. Restart the node to apply peer changes. Public listening is optional. The app does not change your firewall. A connected LAN or seed alone cannot verify internet diversity. Overlapping routes may show a verified minimum.
 
+Existing network preferences take priority over these defaults. Peer
+settings are independent of **Browser Access**. In Docker the console
+does not edit network preferences. Stop the container before editing
+`network-settings.json` in the private `/data` volume, then restart it.
+The supplied Compose file publishes only the console on host loopback.
+
 ## Linux desktop
 
-[Download Panopt Coin 0.3.90 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.90/PanoptCoin-0.3.90-1-amd64.deb)
+[Download Panopt Coin 0.3.94 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.94/PanoptCoin-0.3.94-2-amd64.deb)
+
+The package manager shows `0.3.94-2`. The desktop shows `0.3.94`.
+Back up your wallet before upgrading.
 
 1. Check the [signed desktop checksum](docs/VERIFICATION.md). Close any existing PANOPT console on this computer.
 2. Open the package in your software installer and choose Install.
 3. Open **Panopt Coin** from Applications. The desktop window starts a local node and connects to your console. Unlock or create your wallet there.
 
-The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.90-1-amd64.deb`.
+The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.94-2-amd64.deb`.
 
 New installations include automatic Stable updates from the signed APT repository at https://updates.panoptcoin.com/apt/. If you installed the original 0.3.32 package, close the app and [enable updates once](https://www.panoptcoin.com/linux#automatic-updates).
 
@@ -113,6 +122,13 @@ sh install.sh docker
 docker compose -p panopt-client ps
 ```
 
+To rebuild a manually managed installation, use the same checkout,
+project name and volume. Back up the wallet, close any active wallet
+operations, run `git pull --ff-only` and review the changes. Check the
+signing key again and rerun `sh install.sh docker`. The build verifies the
+native archive before unpacking it. Enrolled installations should use
+[automatic updates](#automatic-updates-for-native-and-docker).
+
 Allow about a minute for services to start. In a private terminal on the host, run
 
 ```sh
@@ -132,14 +148,14 @@ For Debian 12 x86-64 without Docker, use the same clone and key check above. Ins
 sudo apt-get update
 xargs sudo apt-get install -y --no-install-recommends < packages.txt
 sh install.sh native
-~/.local/opt/panopt-0.3.90/panopt
+~/.local/opt/panopt-0.3.94/panopt
 ```
 
 Leave it running. In a second terminal, get the fingerprint and code, then follow the same browser steps.
 
 ```sh
-~/.local/opt/panopt-0.3.90/panopt --show-certificate
-~/.local/opt/panopt-0.3.90/panopt --show-access
+~/.local/opt/panopt-0.3.94/panopt --show-certificate
+~/.local/opt/panopt-0.3.94/panopt --show-access
 ```
 
 Choose one installation method. They use separate data directories and the same port.

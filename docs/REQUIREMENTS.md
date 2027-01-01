@@ -1,13 +1,13 @@
 # Linux compatibility and sizing
 
-| Component | Evidence for 0.3.90 |
+| Component | Requirements for 0.3.94 |
 |---|---|
 | CPU | Linux x86-64. No dedicated GPU required. Minimum and recommended cores, CPU generation and instruction-set coverage beyond the test hosts remain unverified. |
-| Docker | Linux with Engine and Compose v2 or later. Tested Engine 28.5.1 with Compose 2.40.1. Prefer a patched Engine 28+ for loopback isolation. Minimum supported Engine version pending. |
+| Docker | Linux with Engine and Compose v2 or later. Prefer a patched Engine 28+ for loopback isolation. Minimum supported Engine version pending. |
 | Native | Debian 12 amd64 userspace tested in a clean container. Other releases, bare metal and other distributions pending. |
 | Verification | OpenSSL 3, curl with HTTPS, CA certificates, sha256sum, cmp, flock, mktemp, stat and GNU file utilities. Git for checkout and updates. Python 3 only for optional tests. |
-| Archive | 61,738,323 bytes. Allow room for the existing file and a complete replacement. Each preserved rejected file takes additional space. |
-| Program | About 112 MiB installed in the test environment. System dependencies, build cache and data are additional. |
+| Archive | 53,414,514 bytes. Allow room for the existing file and a complete replacement. Each preserved rejected file takes additional space. |
+| Program | 95,084,137 bytes of uncompressed files in the native archive. System dependencies, build cache and data are additional. |
 | Chain | On 0.3.6, about 182 MiB allocated for the node during an incomplete scan near height 7,691. This includes database allocation. Neither full chain size nor growth per block can be inferred from it. |
 | Updates | Keep space for old and new program directories, download, extraction, backups and database growth. Docker may keep both images and build layers. Peak space pending measurement. |
 | Memory and CPU | Minimum and recommended RAM, idle usage, peak wallet scan usage and mining memory pending controlled measurement. Do not size a machine from screenshot figures. |
@@ -21,7 +21,17 @@ For VMs, use persistent local storage and avoid CPU or memory overcommit. A NAS 
 
 On a disposable host, record release, OS family, CPU class, assigned cores, RAM and storage type. Record the starting height, time and disk allocation. Repeat at full sync and after a fixed block interval. Measure idle node, open wallet scan and mining separately with consistent thread counts, CPU limits and duration. Compare several runs and report ranges. Record wall power only with a meter. Do not extrapolate profit. Remove identifiers before sharing results.
 
-## 0.3.90 release checks
+## 0.3.94 checks
+
+An isolated Debian test of the bundled application and node covered two
+launches, local HTTPS sign-in, the console assets and clean shutdown.
+The new profile requested eight internet peers with LAN and public
+inbound connections off and upload and download uncapped. The test used
+no external network. It does not measure synchronization speed or verify
+connectivity between separate homes. Linux Mint installation and upgrades
+still need a test on that system.
+
+## Previous 0.3.90 release checks
 
 Two builds produced identical native archives and Debian packages. The native
 and Docker checks used isolated storage and no external network. They covered

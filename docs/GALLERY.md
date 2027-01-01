@@ -1,9 +1,9 @@
-# PANOPT Linux console screenshots from 0.3.83
+# PANOPT Linux console screenshots
 
-These images predate the contact and Fleet controls in 0.3.89.
-
-These 0.3.80 desktop captures use illustrative data. Linux shares the same Fleet
-and mining controls. Browser access and startup options vary by installation.
+These illustrations predate 0.3.94. They use example data. Network controls,
+contact synchronization and Fleet details can differ on the current release.
+See [Network and bandwidth](../README.md#network-and-bandwidth) for the
+current defaults.
 
 Open **My Fleet** below **Mining** in Basic or Expert. Expand **Fleet
 permissions** on a paired miner or **Member permissions** on the manager.

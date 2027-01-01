@@ -2,7 +2,12 @@
 
 This repository distributes installation scripts, Docker configuration, documentation, screenshots and release verification files. Application binaries are separate release downloads. No new open-source license is assigned here to project-authored material, application code, logos or screenshots. Owner licensing decisions and a full redistribution and source-obligation review remain outstanding. Public access does not grant a blanket right to redistribute the application or branding.
 
-## Linux 0.3.90 inventory
+## Linux 0.3.94 inventory
+
+The native node, wallet and shared libraries include additional notices in
+`notices/native-Core`, `notices/native-liblmdb`, `notices/native-rapidjson`,
+`notices/native-randomx`, `notices/liblmdb-copyright`, `notices/epee` and
+`notices/sodium`. Keep these alongside the application notices.
 
 The Connect helper ships with its dependency notices in `panopt/notices/connect.txt`.
 
