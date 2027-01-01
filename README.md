@@ -2,7 +2,7 @@
 
 # PANOPT Coin for Linux
 
-**PNPT · Linux x64 · [0.3.94 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.94)**
+**PNPT · Linux x64 · [0.3.95 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.95)**
 
 Run a self-hosted cryptocurrency wallet, validate payments on your own blockchain node and optionally mine with your CPU. Your wallet keys stay under your control. No PANOPT account, paid service or dedicated GPU is required.
 
@@ -24,18 +24,46 @@ does not edit network preferences. Stop the container before editing
 `network-settings.json` in the private `/data` volume, then restart it.
 The supplied Compose file publishes only the console on host loopback.
 
+### Choose how the node connects
+
+Open **Settings → Network → Advanced routing** on the desktop. Save any
+changes and restart Panopt to apply them.
+
+- **Automatic** tries a direct connection first. If no internet or LAN
+  peer connects for two minutes, Panopt can retry a failed public peer
+  through a local Tor SOCKS5 listener. After a failed backup attempt it
+  waits at least a minute before trying again. When an ordinary peer
+  connects, Panopt closes the backup route. Direct attempts can reveal
+  your IP address to the peer.
+- **Tor only** sends node peer connections through the local listener.
+  If the listener stops, the node waits for it. LAN discovery, inbound
+  peers, Connect and automatic bootstrap pause. Save a public peer IP
+  address and port first if the node has no saved contacts.
+
+Supply your own running Tor service. Check its SOCKS5 port, usually 9050
+or 9150 with Tor Browser open. A responding port alone cannot confirm a
+working Tor circuit. Browser Access, Fleet and software updates use
+separate connections.
+
+To require Tor before the first launch, set `"tor": true` and
+`"tor_port": 9050` in `~/.local/share/panopt-client/network-settings.json`
+or the Docker volume's `/data/network-settings.json`. Use your actual port.
+For an existing profile, stop Panopt and merge those fields into the
+existing JSON object. Docker needs the listener on `127.0.0.1` inside
+the container's network namespace. Keep SOCKS and RPC ports private.
+
 ## Linux desktop
 
-[Download Panopt Coin 0.3.94 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.94/PanoptCoin-0.3.94-2-amd64.deb)
+[Download Panopt Coin 0.3.95 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.95/PanoptCoin-0.3.95-1-amd64.deb)
 
-The package manager shows `0.3.94-2`. The desktop shows `0.3.94`.
+The package manager shows `0.3.95-1`. The desktop shows `0.3.95`.
 Back up your wallet before upgrading.
 
 1. Check the [signed desktop checksum](docs/VERIFICATION.md). Close any existing PANOPT console on this computer.
 2. Open the package in your software installer and choose Install.
 3. Open **Panopt Coin** from Applications. The desktop window starts a local node and connects to your console. Unlock or create your wallet there.
 
-The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.94-2-amd64.deb`.
+The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.95-1-amd64.deb`.
 
 New installations include automatic Stable updates from the signed APT repository at https://updates.panoptcoin.com/apt/. If you installed the original 0.3.32 package, close the app and [enable updates once](https://www.panoptcoin.com/linux#automatic-updates).
 
@@ -148,14 +176,14 @@ For Debian 12 x86-64 without Docker, use the same clone and key check above. Ins
 sudo apt-get update
 xargs sudo apt-get install -y --no-install-recommends < packages.txt
 sh install.sh native
-~/.local/opt/panopt-0.3.94/panopt
+~/.local/opt/panopt-0.3.95/panopt
 ```
 
 Leave it running. In a second terminal, get the fingerprint and code, then follow the same browser steps.
 
 ```sh
-~/.local/opt/panopt-0.3.94/panopt --show-certificate
-~/.local/opt/panopt-0.3.94/panopt --show-access
+~/.local/opt/panopt-0.3.95/panopt --show-certificate
+~/.local/opt/panopt-0.3.95/panopt --show-access
 ```
 
 Choose one installation method. They use separate data directories and the same port.

@@ -1,5 +1,16 @@
 # Linux changes
 
+## 0.3.95
+
+The node can now use a local Tor service as a backup when both internet
+and LAN peers are unavailable. Choose **Tor only** in **Advanced routing**
+to require the proxy for peer connections from startup. Save the setting
+and restart Panopt. See [routing options](README.md#choose-how-the-node-connects)
+for the required listener and Docker setup.
+
+The Linux application reports 0.3.95. The Debian package is 0.3.95-1.
+The native archive and Docker recipe use the same application files.
+
 ## 0.3.94
 
 The Linux desktop package, native archive and Docker build use the same node
