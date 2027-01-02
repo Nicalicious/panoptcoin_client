@@ -1,6 +1,6 @@
 # PANOPT Linux console screenshots
 
-These illustrations predate 0.3.95. They use example data. Network controls,
+These illustrations predate 0.3.96. They use example data. Network controls,
 contact synchronization and Fleet details can differ on the current release.
 See [Network and bandwidth](../README.md#network-and-bandwidth) for the
 current defaults.

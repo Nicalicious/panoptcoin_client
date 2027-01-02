@@ -2,7 +2,7 @@
 
 # PANOPT Coin for Linux
 
-**PNPT · Linux x64 · [0.3.95 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.95)**
+**PNPT · Linux x64 · [0.3.96 release files](https://github.com/Nicalicious/panoptcoin_client/releases/tag/v0.3.96)**
 
 Run a self-hosted cryptocurrency wallet, validate payments on your own blockchain node and optionally mine with your CPU. Your wallet keys stay under your control. No PANOPT account, paid service or dedicated GPU is required.
 
@@ -26,44 +26,54 @@ The supplied Compose file publishes only the console on host loopback.
 
 ### Choose how the node connects
 
-Open **Settings → Network → Advanced routing** on the desktop. Save any
-changes and restart Panopt to apply them.
+Panopt uses direct connections by default. A direct attempt can reveal your
+IP address to a peer. In 0.3.96, an old SOCKS5 port or a previous **Automatic**
+setting leaves Tor backup off. An existing **Tor only** choice stays in effect.
 
-- **Automatic** tries a direct connection first. If no internet or LAN
-  peer connects for two minutes, Panopt can retry a failed public peer
-  through a local Tor SOCKS5 listener. After a failed backup attempt it
-  waits at least a minute before trying again. When an ordinary peer
-  connects, Panopt closes the backup route. Direct attempts can reveal
-  your IP address to the peer.
-- **Tor only** sends node peer connections through the local listener.
-  If the listener stops, the node waits for it. LAN discovery, inbound
-  peers, Connect and automatic bootstrap pause. Save a public peer IP
-  address and port first if the node has no saved contacts.
+- To allow a backup, open **Settings → Network** and select **Allow Tor as a
+  backup**. Check the port in **Advanced routing**, save and restart Panopt.
+  After two minutes without an internet or LAN peer, the node can retry a
+  failed public peer through a local Tor service. A failed backup waits at
+  least a minute before retrying. A direct connection retires the backup.
+  Clear the checkbox and save to stop an active backup immediately.
+- To require Tor, choose **Tor only** in **Advanced routing**, check the port,
+  save and restart. Until restart, your existing route stays active. In
+  Tor-only mode the node waits if the listener is unavailable. LAN discovery,
+  inbound peers, Connect and automatic bootstrap pause. If the node has no
+  saved contacts, supply a reachable public peer IP address and port.
 
-Supply your own running Tor service. Check its SOCKS5 port, usually 9050
-or 9150 with Tor Browser open. A responding port alone cannot confirm a
-working Tor circuit. Browser Access, Fleet and software updates use
-separate connections.
+Supply your own running Tor service. Its SOCKS5 port is usually 9050 or
+9150 with Tor Browser open. A responding port alone cannot confirm a working
+Tor circuit. Browser Access, Fleet and HTTPS update checks use separate
+connections. Downgrading to 0.3.95 restores its earlier **Automatic** behavior.
 
-To require Tor before the first launch, set `"tor": true` and
-`"tor_port": 9050` in `~/.local/share/panopt-client/network-settings.json`
-or the Docker volume's `/data/network-settings.json`. Use your actual port.
-For an existing profile, stop Panopt and merge those fields into the
-existing JSON object. Docker needs the listener on `127.0.0.1` inside
-the container's network namespace. Keep SOCKS and RPC ports private.
+For a headless installation, stop Panopt and use the profile owner's account.
+Keep existing preferences in `~/.local/share/panopt-client/network-settings.json`
+or the Docker volume's `/data/network-settings.json`. To require Tor before
+first launch, set `"tor": true` and `"tor_port": 9050` using your actual port.
+To allow backup instead, set `"tor": false`, check the port, then run
+`./panopt --tor-backup on` from the installation directory. Run
+`./panopt --tor-backup off` to revoke permission. The Debian executable is
+`/opt/panopt-coin/panopt`. Editing the settings file can require fresh consent.
+
+For Docker, use `docker compose -p panopt-client run --rm --no-deps panopt --tor-backup on`
+with the original Compose project and profile volume while the service is
+stopped. Use `off` to revoke permission. Restart Panopt after changing these
+settings. Docker needs the listener on `127.0.0.1` inside the container's
+network namespace. Keep SOCKS and RPC ports private.
 
 ## Linux desktop
 
-[Download Panopt Coin 0.3.95 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.95/PanoptCoin-0.3.95-1-amd64.deb)
+[Download Panopt Coin 0.3.96 for x86-64 (.deb)](https://github.com/Nicalicious/panoptcoin_client/releases/download/v0.3.96/PanoptCoin-0.3.96-1-amd64.deb)
 
-The package manager shows `0.3.95-1`. The desktop shows `0.3.95`.
+The package manager shows `0.3.96-1`. The desktop shows `0.3.96`.
 Back up your wallet before upgrading.
 
 1. Check the [signed desktop checksum](docs/VERIFICATION.md). Close any existing PANOPT console on this computer.
 2. Open the package in your software installer and choose Install.
 3. Open **Panopt Coin** from Applications. The desktop window starts a local node and connects to your console. Unlock or create your wallet there.
 
-The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.95-1-amd64.deb`.
+The original launcher was tested under virtual displays on Debian 12, Debian 13 and Ubuntu 24.04 amd64. Linux Mint has not been tested directly. If your file manager opens an archive viewer, use **Open With** to choose a package installer. A terminal alternative is `sudo apt install ./PanoptCoin-0.3.96-1-amd64.deb`.
 
 New installations include automatic Stable updates from the signed APT repository at https://updates.panoptcoin.com/apt/. If you installed the original 0.3.32 package, close the app and [enable updates once](https://www.panoptcoin.com/linux#automatic-updates).
 
@@ -176,14 +186,14 @@ For Debian 12 x86-64 without Docker, use the same clone and key check above. Ins
 sudo apt-get update
 xargs sudo apt-get install -y --no-install-recommends < packages.txt
 sh install.sh native
-~/.local/opt/panopt-0.3.95/panopt
+~/.local/opt/panopt-0.3.96/panopt
 ```
 
 Leave it running. In a second terminal, get the fingerprint and code, then follow the same browser steps.
 
 ```sh
-~/.local/opt/panopt-0.3.95/panopt --show-certificate
-~/.local/opt/panopt-0.3.95/panopt --show-access
+~/.local/opt/panopt-0.3.96/panopt --show-certificate
+~/.local/opt/panopt-0.3.96/panopt --show-access
 ```
 
 Choose one installation method. They use separate data directories and the same port.
@@ -218,7 +228,18 @@ On Home, hover over **Connectivity** or **Network diversity**, focus it with the
 
 Connect supports return connections between compatible peers behind different routers. Update both sides to 0.3.88 or later to use this path. The tracker introduces peers. Traffic flows directly between them when their routers allow it.
 
-The node remembers recent public peers. For a fresh start without the default services, put a full-network `peer-contacts.json` from an independent operator in `~/.local/share/panopt-client` or the Docker `/data` volume before launch. Set `PANOPT_DISABLE_CONNECT=1` and `PANOPT_DISABLE_BOOTSTRAP=1` to use direct connections only. Contacts must be reachable public peers. Your node still verifies each block.
+Panopt remembers confirmed public contacts across restarts. If the default
+discovery services are unavailable, ask an independent operator for a current
+contact file for the matching network. Save it as `peer-contacts.json` in
+`~/.local/share/panopt-client` or the Docker `/data` volume. You can also
+supply up to eight files named `peer-sources/1.json` through `peer-sources/8.json`.
+Replace each file atomically. The running mesh checks for changes about once a
+minute. A fresh node needs at least one reachable introduction.
+
+To disable the default introduction and bootstrap services, set
+`PANOPT_DISABLE_CONNECT=1` and `PANOPT_DISABLE_BOOTSTRAP=1` before launch.
+The node still verifies blocks. These settings leave software update checks
+enabled.
 
 Mining is off initially. Once synchronized, select **Mining**, check your payout address, choose a modest thread count and CPU limit, then start. RandomX CPU mining uses electricity and memory. Hash rate measures work. Rewards depend on finding blocks and are never guaranteed.
 

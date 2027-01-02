@@ -1,5 +1,20 @@
 # Linux changes
 
+## 0.3.96
+
+The running node now checks up to eight independent contact files for
+changes. It keeps confirmed public contacts for the next launch. A fresh
+node still needs an introduction to a reachable peer.
+
+Tor backup now requires permission. Select **Allow Tor as a backup** in
+**Settings → Network** to enable it. A previously saved port alone leaves
+backup off. An existing **Tor only** choice stays in effect. See
+[routing options](README.md#choose-how-the-node-connects) for headless
+and Docker instructions.
+
+The Debian package is 0.3.96-1. The native archive and Docker recipe use
+the same application files.
+
 ## 0.3.95
 
 The node can now use a local Tor service as a backup when both internet
